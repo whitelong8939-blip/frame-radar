@@ -346,17 +346,25 @@ function render(){
   const order=new Map(fav.map((v,i)=>[v,i]))
   a.sort((a,b)=>order.get(b.u)-order.get(a.u))
  }
- if(mode==='精选')a=a.slice(0,50)
  const top=mode==='精选'&&!filter&&!styleFilter&&!q.value.trim()
+ // A manually curated issue fills the front page until another collection arrives.
+ // Search, topic filters and the archive still cover all releases.
+ const issue=top&&recentCards.length>=35&&recentCards.every(c=>c.cover?.slot)
+ if(issue){
+  const priority=c=>saved.has(c.u)?-100:((c.match||followed(c)||c.all.some(t=>boost.includes(t)))?c.score:0)-c.cover.slot/10
+  a=[...recentCards].sort((x,y)=>priority(y)-priority(x))
+ }else if(mode==='精选')a=a.slice(0,50)
+ if(recent&&a.every(c=>c.cover?.slot))a.sort((x,y)=>x.cover.slot-y.cover.slot)
  const images=a.filter(c=>c.img&&c.cover?.w>=1200&&c.cover.h>=600&&!failedCovers.has(c.u)&&!saved.has(c.u)&&(c.match||followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
  const lead=images.filter(c=>/vfx breakdown|motion design|3D ribbon|arsenal state|VHS|campaign|Houdini|holiday mess|visual effects|short film/i.test(c.t)&&Date.parse(rows[0][4])-Date.parse(c.date)<10*86400000)
  lead.sort((a,b)=>Number(b.cover.w>=1550)-Number(a.cover.w>=1550)||Number(/vfx breakdown/i.test(b.t))-Number(/vfx breakdown/i.test(a.t)))
- const candidates=top?[...new Set([...((boost.length||fav.length)?images:lead),...images])]:[]
+ const candidates=top?[...new Set([...((issue||boost.length||fav.length)?images:lead),...images])]:[]
  picks=candidates.slice(0,5)
  standby=candidates.slice(5,10)
- if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
+ if(issue)a=a.filter(c=>!picks.includes(c))
+ else if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
  spotlight()
- heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
+ heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+(issue?a.length+picks.length:a.length)+'</span>'
  msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+' · 北京时间 00、08、16 点更新'
  if(mine&&tab==='关注频道')msg.textContent='关注过的创作者和渠道。已接入订阅源的作品会出现在「全部动态」。'
  if(recent){
