@@ -45,7 +45,8 @@ def variants(url):
 
 
 def measure(row):
-    if len(row) > 8 or not row[5]:
+    metadata = row[8] if len(row) > 8 else {}
+    if not row[5] or (len(row) > 8 and not metadata.get("check")):
         return row
     base = row[5]
     best, width, height = base, 0, 0
@@ -56,5 +57,8 @@ def measure(row):
         if width >= 1280 and height >= 640:
             break
     if width:
-        row.append({"w": width, "h": height, "src": best if best != base else ""})
+        metadata.update(w=width, h=height, src=best if best != base else "")
+        metadata.pop("check", None)
+        if len(row) == 8:
+            row.append(metadata)
     return row

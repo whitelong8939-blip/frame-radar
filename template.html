@@ -130,6 +130,10 @@ Spike Jonze|导演|KENZO World|舞蹈、身体表演与空间调度。
 大谷的游戏创作小屋|国内视效|虚幻引擎|游戏引擎、场景搭建和实时视觉实验。
 小策|导演|广场往事|乡村人物、群像调度与喜剧反转。
 星球研究所|深度纪录|Institute for Planets 中国地理 影像|地图动画与地理叙事。
+AirPano|深度纪录|https://www.youtube.com/user/airpanoru/videos|从黄山到火山口，用 360° 全景航拍记录地表与山脊。
+Mossy Earth|深度纪录|https://www.youtube.com/channel/UC1OLx7nzJgIqwpDzFFrTuLA/videos|水下摄影与野外纪录片，跟踪生态修复项目怎样影响当地物种。
+Practical Engineering|深度纪录|https://www.youtube.com/channel/UCMOqf8ab-42UUQIdVoKwjlQ/videos|结合模型、实拍和示意图，拆解水坝、桥梁、管网等基础设施。
+Ads of the World|广告|https://www.adsoftheworld.com/|按品牌、制作团队和国家查找最新广告案例。
 GeoDiode|深度纪录|https://www.youtube.com/@Geodiode/videos|从地球视角认识气候与生物群系，结合地图看雨林、荒漠和洋流。
 Stash|广告|https://www.stashmedia.tv/|广告、产品影片与动画设计选集。
 Motionographer|视效|https://motionographer.com/|动态设计与动画工作室新作。
@@ -158,15 +162,16 @@ const macroTopic='宏观影像与知识可视化',macroSources=MACRO_HERE
 for(const [name,[id,desc]] of Object.entries(macroSources)){
  profiles.push([name,macroTopic,'https://www.youtube.com/channel/'+id+'/videos',desc])
 }
+const curatedDocs=new Set(['GeoDiode','AirPano','Mossy Earth','Practical Engineering'])
 const topics=['导演','国内视效','AI 影像','广告','深度纪录',macroTopic,'视效']
 const macroMethods={
  '地图动画':/\b(?:maps?|mapping|cartograph\w*)\b|地图|制图|分布图|Atlas Pro/i,
  '卫星影像':/satellite|remote sensing|Landsat|卫星|遥感/i,
- '地球视角':/earth from space|earth.s (?:surface|rotation|orbit)|our planet|blue marble|spin the earth|地球自转|地球视角|地表|俯瞰地球|地球全貌|从太空看|世界地图|南美大陆|全球气候|全球天气/i,
+ '地球视角':/earth from space|earth.s (?:surface|rotation|orbit)|our planet|blue marble|spin the earth|全景航拍|AirPano|地球自转|地球视角|地表|俯瞰地球|地球全貌|从太空看|世界地图|南美大陆|全球气候|全球天气/i,
  '尺度变化':/\b(?:scale|shrink\w*|size comparison|zoom\w*)\b|尺度|比例尺|缩小|大小对比|Epic Spaceman/i,
  '地貌演化':/geolog|erosion|tectonic|volcano|glacier|mountain|canyon|landform|地貌|侵蚀|地质|板块|火山|冰川|山脉|峡谷/i,
  '自然奇观':/aurora|reef|waterfall|eclipse|underwater|spectacular moments|nature scenes|自然奇观|极光|日食|月食|珊瑚礁|大瀑布|海底世界|雨林|沙漠|深海|最深的海底/i,
- '超级工程':/The B1M|megaproject|skyscraper|high.speed rail|infrastructure|\b(?:tunnels?|bridges?|dams?|canals?)\b|超级工程|摩天大楼|铁路|隧道|桥梁|水坝|大坝|运河/i,
+ '超级工程':/The B1M|megaproject|skyscraper|high.speed rail|infrastructure|\b(?:tunnels?|bridges?|dams?|canals?)\b|Practical Engineering|超级工程|摩天大楼|铁路|隧道|桥梁|水坝|大坝|运河/i,
  '科学可视化':/NASA Goddard|Kurzgesagt|Epic Spaceman|melodysheep|simulation|scien\w+ visuali[sz]|科学可视化|科学模拟|科学动画|科普动画/i,
  '三维重建':/reconstruct\w*|3D model|cross.section|3D map|三维重建|三维复原|三维剖面|三维模型|结构剖面/i,
  '工业美学':/factory|industrial design|machinery|工业|机械|制造工艺|工厂|芯片|对撞机/i,
@@ -183,7 +188,7 @@ const methods={
  '实拍合成':/composit|virtual production|VFX|实拍|合成|隐形视效|长镜头/i,
  '品牌短片':/advertis|commercial|campaign|品牌|广告|Apple|产品片/i,
  '幕后':/making of|幕后|behind the scenes|breakdown|on the set|拍摄|片场/i,
- '自然地理':/BBC Earth|Atlas Pro|GeoDiode|地理|地图|自然|生态|nature|wildlife/i,
+ '自然地理':/BBC Earth|Atlas Pro|GeoDiode|AirPano|Mossy Earth|地理|地图|自然|生态|nature|wildlife/i,
  '电影节与奖项':/awards?|winners?|oscar|festival|电影节|创意节|获奖/i,
  '知识可视化':/Kurzgesagt|星球研究所|科普|可视化|科教/i,
  '可灵':/可灵|Kling/i,
@@ -195,9 +200,9 @@ const cards=rows.map(([n,t,d,u,date,img,title,desc,cover])=>{
  const tags=[]
  if(n==='何同学'||n==='影视飓风')tags.push('国内视效')
  if(/Directors Notes|Short of the Week|director |导演/i.test(s))tags.push('导演')
- if(/\bKling\b|\bRunway\b|\bAI[- ](film|short|video|generat|animation)|可灵|AI 广告/i.test(s))tags.unshift('AI 影像')
- if(/documentary|BIFA doc|纪录片|纪录短片|BBC Earth|Kurzgesagt/i.test(s))tags.unshift('深度纪录')
- if(methods['品牌短片'].test(s)||/Nourison|阿森纳|Nexus Studios/i.test(s))tags.push('广告')
+ if(/\bKling\b|\bRunway\b|\bAI[- ](film|short|video|generat|animation)|可灵|AI 广告|AI 动画|Seedance/i.test(s))tags.unshift('AI 影像')
+ if(curatedDocs.has(n)||/documentary|BIFA doc|纪录片|纪录短片|BBC Earth|Kurzgesagt/i.test(s))tags.unshift('深度纪录')
+ if(n==='Ads of the World'||methods['品牌短片'].test(s)||/Nourison|阿森纳|Nexus Studios/i.test(s))tags.push('广告')
  if(!tags.length||/VFX|动画|视效|Motionographer|fxguide|特效|\bCGI?\b/i.test(s))tags.push('视效')
  return {n,t,d,u,date,img,title,desc,tags,cover}
 })
@@ -211,23 +216,23 @@ for(const [title,tag,l,desc] of profiles){
  const n=!direct?'YouTube 搜索':video?'YouTube 原片':yt?'YouTube 频道':sourceNames.has(title)?'已配置订阅':'原站入口'
  const backup=fallback[title]?ytFind(fallback[title]):''
  const tags=[tag]
- if(['星球研究所','Branch Education','Kurzgesagt','GeoDiode'].includes(title))tags.push(macroTopic)
+ if(curatedDocs.has(title)||['星球研究所','Branch Education','Kurzgesagt'].includes(title))tags.push(macroTopic)
  cards.push({title,desc,tags,profile:true,n,u,backup,cta:!direct?'搜索作品':video?'观看影片':yt?'进入频道':'前往'})
 }
 const channels=new Map()
 cards.forEach((c,i)=>{
  c.id=i
- if(c.profile&&(sourceNames.has(c.title)||c.title==='GeoDiode'))channels.set(c.title,c.u)
+ if(c.profile&&(sourceNames.has(c.title)||curatedDocs.has(c.title)||c.title==='Ads of the World'))channels.set(c.title,c.u)
  const s=[c.n,c.t,c.d,c.title,c.desc].join(' ')
  const channel=macroSources[c.profile?c.title:c.n]
  const matched=Object.keys(macroMethods).filter(k=>macroMethods[k].test(s))
- const related=c.n==='GeoDiode'||c.n==='Kurzgesagt'&&matched.some(k=>k!=='科学可视化')||
+ const related=curatedDocs.has(c.n)||c.n==='Kurzgesagt'&&matched.some(k=>k!=='科学可视化')||
    c.n==='BBC Earth'&&!/直播|\blive\b/i.test(s)&&matched.some(k=>['自然奇观','地图动画','地貌演化','卫星影像','极限摄影'].includes(k))||
    /地球科学|卫星影像|地理动画|地图动画|科学可视化|scientific visualization|animated maps?|satellite imagery/i.test(s)
  if(!c.profile&&(channel||related))c.tags.unshift(macroTopic)
  c.substyles=c.tags.includes(macroTopic)?[...new Set([...(c.profile&&channel?channel[2]:[]),...matched])]:[]
  if(c.n==='GeoDiode')c.substyles.push('自然地理')
- if(c.n==='BBC Earth'||c.n==='GeoDiode'||/micro universe/i.test(c.t))c.substyles=c.substyles.filter(k=>k!=='宇宙探索')
+ if(c.n==='BBC Earth'||curatedDocs.has(c.n)||/micro universe/i.test(c.t))c.substyles=c.substyles.filter(k=>k!=='宇宙探索')
  c.styles=Object.keys(methods).filter(k=>k in macroMethods?c.substyles.includes(k):methods[k].test(s))
  if(c.tags.includes(macroTopic)&&!c.styles.includes('知识可视化')&&c.n!=='BBC Earth')c.styles.push('知识可视化')
  c.all=[...c.tags,...c.styles]
@@ -251,6 +256,8 @@ const saved=new Set(fav)
 const followed=c=>saved.has(c.u)||saved.has(channels.get(c.n))
 const recentStamp=cards.reduce((last,c)=>c.cover?.added>last?c.cover.added:last,'')
 const recentCards=cards.filter(c=>recentStamp&&c.cover?.added===recentStamp)
+const batchHash=stamp=>'#batch-'+stamp.slice(0,19).replace(/\D/g,'')
+let batchStamp=recentStamp
 const myTabs=['全部动态','我的收藏','相似推荐','关注频道']
 let tab=myTabs[0],timer
 function inLibrary(c){
@@ -271,8 +278,9 @@ const modes=['精选','作品库','创作者与渠道','我的关注','偏好']
 function setRoute(hash){
  if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
 }
-function go(m,next=myTabs[0],topic=''){
- setRoute(next==='最近收录'?'#latest':topic===macroTopic?'#macro':'')
+function go(m,next=myTabs[0],topic='',stamp=''){
+ batchStamp=stamp||recentStamp
+ setRoute(next==='最近收录'?(stamp?batchHash(stamp):'#latest'):topic===macroTopic?'#macro':'')
  mode=m;tab=next;notice.hidden=true;styleFilter=q.value='';filter=topic;expanded=m==='偏好'
  reset();window.scrollTo(0,0)
 }
@@ -313,16 +321,15 @@ function art(c,hi=false){
   const url=c.cover.src||c.img
   return '<img referrerpolicy="no-referrer" fetchpriority="high" src="'+esc(url)+'" onerror="skipImage(this)" onload="if(this.naturalWidth<1200||this.naturalHeight<600)skipImage(this)" alt="">'
  }
- return '<span>'+esc(c.n)+'</span>'+(c.img?'<img referrerpolicy="no-referrer" loading="lazy" src="'+esc(c.img)+'" onerror="this.remove()" alt="">':'')
+ const preview=c.cover?.preview
+ return '<span>'+esc(c.n)+'</span>'+(c.img?'<img referrerpolicy="no-referrer" loading="lazy" src="'+esc(preview||c.img)+'" data-fallback="'+esc(preview?c.img:'')+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback}else this.remove()" alt="">':'')
 }
 const failedCovers=new Set()
-let standby=[]
 function skipImage(img){
  if(!hero.contains(img)||!picks.length)return
  failedCovers.add(picks[slide].u)
- if(standby.length)picks[slide]=standby.shift()
- else picks.splice(slide,1)
- spotlight()
+ // Rebuild both sections so a replacement cover never duplicates a grid card.
+ render()
 }
 function link(c,label,cls=''){return '<a class="'+cls+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.title)+'" href="'+esc(c.u)+'">'+label+'</a>'}
 function favorite(c,small=false){
@@ -376,40 +383,65 @@ function card(c){
  const detail=c.substyles.length?'<div class="substyle">'+c.substyles.slice(0,3).join(' · ')+'</div>':''
  return '<article class="'+(c.profile?'person':'')+'">'+(c.profile?'':link(c,art(c)+'<i>'+arrow+'</i>','poster'))+'<div class="meta"><strong>'+(filter||c.tags[0])+'</strong> / '+esc(c.n)+(c.profile&&c.n==='YouTube 频道'&&sourceNames.has(c.title)?' · 订阅源':'')+(c.date?'<time>'+esc(c.date)+'</time>':'')+'</div><h3>'+link(c,esc(c.title))+'</h3>'+detail+'<p>'+esc(c.desc)+'</p>'+why+'<footer>'+(c.profile?link(c,c.cta+' '+arrow)+(c.backup?link({u:c.backup,title:c.title+' YouTube 备用搜索'},'备用搜索'):''):'<button onclick="showText('+c.id+')">原文与翻译</button>')+favorite(c)+'</footer></article>'
 }
-// Show different creators in the first row, with geography first.
-function macroOrder(items){
- const relevance=c=>(c.profile?-100:0)+(macroSources[c.n]?2:0)+
-  (c.styles.includes('地图动画')&&c.styles.includes('地球视角')?7:0)+
-  (c.styles.includes('尺度变化')&&c.styles.includes('时间跨度')?2:0)+c.score
- const ranked=[...items].sort((a,b)=>relevance(b)-relevance(a))
- const first=[],rest=[],seen=new Set()
- for(const c of ranked){
-  if(!c.profile&&!seen.has(c.n)&&first.length<6){first.push(c);seen.add(c.n)}
-  else rest.push(c)
+const epic=c=>c.n==='Epic Spaceman'
+const added=c=>c.cover?.added||''
+// Give a channel only one place in each pass through the collection.
+function mixChannels(items){
+ const counts=new Map(),rounds=[]
+ for(const c of items){
+  const index=counts.get(c.n)||0
+  counts.set(c.n,index+1)
+  ;(rounds[index]??=[]).push(c)
  }
- return [...first,...rest]
+ return rounds.flat()
 }
-// Give the new collection two visible slots without displacing a personal selection.
-function featureMacro(items){
- const channelsUsed=new Set(),result=[...items]
- const candidates=macroOrder(cards.filter(c=>!c.profile&&c.tags.includes(macroTopic)&&!saved.has(c.u)&&!picks.includes(c)))
- for(const position of [1,7]){
-  const pick=candidates.find(c=>!channelsUsed.has(c.n))
-  if(!pick)break
-  channelsUsed.add(pick.n)
-  const old=result.indexOf(pick)
-  if(old>=0&&old<=position)continue
-  if(old>=0)result.splice(old,1)
-  result.splice(position,0,pick)
+function macroOrder(items){
+ const relevance=c=>(c.styles.includes('地图动画')&&c.styles.includes('地球视角')?5:0)+
+  (added(c)===recentStamp?6:0)+c.score
+ const ranked=items.filter(c=>!c.profile).sort((a,b)=>relevance(b)-relevance(a))
+ return [...mixChannels(ranked),...items.filter(c=>c.profile)]
+}
+// Leave all titles accessible in a topic or similar-results view. A direct
+// search or an explicit style filter is never limited by this preference.
+function fewerRepeats(items){
+ const others=items.filter(c=>!epic(c)),series=items.filter(epic)
+ if(series.length)others.splice(12,0,series.shift())
+ return [...others,...series]
+}
+function home(items){
+ // Keep the preceding issue when a small automatic update arrives.
+ // Compare collection times before comparing original release dates.
+ const priority=c=>{
+  const slot=c.cover?.slot
+  const match=c.match||followed(c)||c.all.some(t=>boost.includes(t))
+  return slot?(match?c.score:0)-slot/10:c.score
  }
- return result
+ const ordered=items.filter(c=>!c.profile).sort((a,b)=>
+  Number(saved.has(a.u))-Number(saved.has(b.u))||
+  added(b).localeCompare(added(a))||priority(b)-priority(a))
+ const available=ordered.filter(c=>!epic(c))
+ const single=ordered.find(c=>epic(c)&&!saved.has(c.u))
+ if(single&&added(single)===recentStamp)available.splice(12,0,single)
+ const images=available.filter(c=>c.img&&c.cover?.w>=1200&&c.cover.h>=600&&
+  !failedCovers.has(c.u)&&!saved.has(c.u))
+ // Any verified HD image can be used, including a YouTube thumbnail.
+ picks=mixChannels(images).slice(0,5)
+ const count=available.filter(c=>added(c)===recentStamp).length
+ const size=count>=35?Math.min(count,50):50
+ const pool=available.filter(c=>!picks.includes(c)).slice(0,size-picks.length)
+ const grid=[]
+ while(pool.length){
+  const i=pool.findIndex(c=>c.n!==grid.at(-1)?.n)
+  grid.push(pool.splice(Math.max(i,0),1)[0])
+ }
+ return grid
 }
 function render(){
  const prefs=mode==='偏好',mine=mode==='我的关注'
  rank()
  const library=mode==='作品库',recent=library&&tab==='最近收录'
  const subnav=mine?myTabs:library&&recentCards.length?['全部作品','最近收录']:[]
- const selected=mine?tab:recent?'最近收录':'全部作品'
+ const selected=mine?tab:recent?(batchStamp===recentStamp?'最近收录':''):'全部作品'
  libraryTabs.hidden=!subnav.length
  libraryTabs.innerHTML=subnav.map(t=>`<button class="${selected===t?'on':''}" aria-pressed="${selected===t}" onclick="go(mode,this.textContent)">${t}</button>`).join('')
  nav.innerHTML=modes.map(t=>'<button class="'+(mode===t?'on':'')+'" onclick="go(this.textContent)">'+t+'</button>').join('')
@@ -417,7 +449,7 @@ function render(){
  styles.hidden=!expanded&&filter!==macroTopic
  styles.classList.toggle('compact',filter===macroTopic&&!expanded)
  const search=q.value.trim().toLowerCase().split(/\s+/)
- let a=(recent?recentCards:cards).filter(c=>(!filter||c.tags.includes(filter))&&
+ let a=cards.filter(c=>(!recent||c.cover?.added===batchStamp)&&(!filter||c.tags.includes(filter))&&
   (!mine||inLibrary(c))&&(mode!=='作品库'||!c.profile)&&(mode!=='创作者与渠道'||c.profile)&&search.every(k=>c.text.includes(k)))
  const options=filter===macroTopic&&!expanded?Object.keys(macroMethods):Object.keys(methods)
  styles.innerHTML=tagButtons(options.filter(k=>prefs||k===styleFilter||a.some(c=>c.styles.includes(k))),true)
@@ -429,32 +461,19 @@ function render(){
   a.sort((a,b)=>order.get(b.u)-order.get(a.u))
  }
  const top=mode==='精选'&&!filter&&!styleFilter&&!q.value.trim()
- // A manually curated issue fills the front page until another collection arrives.
- // Search, topic filters and the archive still cover all releases.
- const issue=top&&recentCards.length>=35&&recentCards.every(c=>c.cover?.slot)&&
-  !boost.includes(macroTopic)&&!boost.some(t=>t in macroMethods)&&
-  !cards.some(c=>c.tags.includes(macroTopic)&&saved.has(c.u))
- if(issue){
-  const priority=c=>saved.has(c.u)?-100:((c.match||followed(c)||c.all.some(t=>boost.includes(t)))?c.score:0)-c.cover.slot/10
-  a=[...recentCards].sort((x,y)=>priority(y)-priority(x))
- }else if(mode==='精选'&&!filter)a=a.slice(0,50)
+ picks=[]
+ if(top)a=home(a)
+ else if(mode==='精选'&&!filter)a=a.slice(0,50)
+ if(!q.value.trim()&&!styleFilter&&!recent&&
+    ((filter===macroTopic&&(library||mode==='精选'))||(mine&&tab==='相似推荐')))a=fewerRepeats(a)
  if(recent&&a.every(c=>c.cover?.slot))a.sort((x,y)=>x.cover.slot-y.cover.slot)
- const images=a.filter(c=>c.img&&c.cover?.w>=1200&&c.cover.h>=600&&!failedCovers.has(c.u)&&!saved.has(c.u)&&(c.match||followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
- const lead=images.filter(c=>/vfx breakdown|motion design|3D ribbon|arsenal state|VHS|campaign|Houdini|holiday mess|visual effects|short film/i.test(c.t)&&Date.parse(rows[0][4])-Date.parse(c.date)<10*86400000)
- lead.sort((a,b)=>Number(b.cover.w>=1550)-Number(a.cover.w>=1550)||Number(/vfx breakdown/i.test(b.t))-Number(/vfx breakdown/i.test(a.t)))
- const candidates=top?[...new Set([...((issue||boost.length||fav.length)?images:lead),...images])]:[]
- picks=candidates.slice(0,5)
- standby=candidates.slice(5,10)
- if(issue)a=a.filter(c=>!picks.includes(c))
- else if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
- if(top&&!boost.length&&!fav.length)a=featureMacro(a).slice(0,issue?45:50)
  spotlight()
- heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+(issue?a.length+picks.length:a.length)+'</span>'
+ heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+(a.length+picks.length)+'</span>'
  msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，未标日期的作品排在最后。':'最新作品 '+rows[0][4].replaceAll('-','.')+' · 每 4 小时更新'
  if(mine&&tab==='关注频道')msg.textContent='关注过的创作者和渠道。已接入订阅源的作品会出现在「全部动态」。'
  if(recent){
-  heading.innerHTML='最近收录<span>'+a.length+'</span>'
-  msg.textContent=recentStamp.slice(0,16).replace('T',' ')+' 收录 · 无准确发布日期的作品不标日期'
+  heading.innerHTML=(batchStamp===recentStamp?'最近收录':'往期收录')+'<span>'+a.length+'</span>'
+  msg.innerHTML='<a href="'+batchHash(batchStamp)+'">'+esc(batchStamp.slice(0,16).replace('T',' '))+' 收录 ↗</a> · 卡片显示原作发布日期'
  }
  if(top&&recentCards.length)msg.innerHTML=`<a href="#latest">最近收录 ${recentCards.length} 条 ↗</a>　·　每 4 小时更新`
  if(filter===macroTopic&&!recent&&(library||mode==='精选')){
@@ -491,7 +510,9 @@ document.onkeydown=e=>{if(e.altKey&&e.code==='KeyT'&&!box.open){e.preventDefault
 txt.oninput=()=>result.textContent=''
 q.oninput=()=>{reset();window.scrollTo(0,0)}
 function openPage(){
- if(location.hash==='#latest'&&recentCards.length)go('作品库','最近收录')
+ const fixed=location.hash.startsWith('#batch-')&&cards.find(c=>added(c)&&batchHash(added(c))===location.hash)
+ if(fixed)go('作品库','最近收录','',added(fixed))
+ else if(location.hash==='#latest'&&recentCards.length)go('作品库','最近收录')
  else if(location.hash==='#macro')go('作品库','全部作品',macroTopic)
  else go('精选')
 }

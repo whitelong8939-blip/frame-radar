@@ -1,5 +1,39 @@
 [
  [
+  "Ads of the World",
+  "Mazda Center Tegeta: On the Georgian road",
+  "Five short films connect the features of the Mazda CX-5 with Georgian landscapes and local traditions.",
+  "https://www.adsoftheworld.com/campaigns/on-the-georgian-road",
+  "2026-12-29",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMVFuRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--f1bd3c8b79105c283db1eecdd59aed7b06178601/928813234_1450295070597078_1638870197622869371_n.jpg",
+  "天文台的穹顶，变成了马自达的天窗",
+  "马自达 CX-5 的五支广告借格鲁吉亚舞蹈、湖面倒影与天文台，把汽车功能接到当地生活里。",
+  {
+   "w": 2048,
+   "h": 779,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 6
+  }
+ ],
+ [
+  "Ads of the World",
+  "Kiwi Post: Big gifts. A little secret.",
+  "When it comes to gifting, no one is more experienced than Santa, the world’s most famous gift-giver.",
+  "https://www.adsoftheworld.com/campaigns/big-gifts-a-little-secret",
+  "2026-12-29",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBMk1uRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--efff80bc01db8584567fd8e58f774dfbb16fa962/931884612_1611198234369413_5709797328064939558_n.jpg",
+  "圣诞老人去哪儿取快递？",
+  "格鲁吉亚快递品牌 Kiwi Post 的节日广告，从圣诞老人怎样拿到一大袋礼物的疑问展开。",
+  {
+   "w": 3089,
+   "h": 1356,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 13
+  }
+ ],
+ [
   "Stash",
   "Best of Stash 2026: Title Design!",
   "Crafting a title sequence to ramp up anticipation and set the tone for audiences is a serious (some would say nerve-racking) responsibility where playing it safe is not an option if you hope to punch out…",
@@ -270,6 +304,72 @@
   }
  ],
  [
+  "Mossy Earth",
+  "The mysterious creatures that inhabit our reef at night",
+  "A field film about a coral reef restoration project in Indonesia.",
+  "https://www.youtube.com/watch?v=vtVsiGTdC_Y",
+  "2026-12-23",
+  "https://i.ytimg.com/vi/vtVsiGTdC_Y/hqdefault.jpg",
+  "珊瑚礁熄灯后，谁还在活动？",
+  "Mossy Earth 的 12 分钟水下纪录短片，跟随夜潜镜头观察修复中的珊瑚礁。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 11
+  }
+ ],
+ [
+  "Ads of the World",
+  "Citroën: Small, Great and Greater Gallivantings",
+  "In the automotive world, the outdoors usually means grand feats: summits to climb, deserts to cross, landscapes we'll probably never see. Citroën and BETC Paris have chosen a different path.",
+  "https://www.adsoftheworld.com/campaigns/small-great-and-greater-gallivantings",
+  "2026-12-23",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBL29pRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e3e88db95a68a77cfa3dbd3fa70f12c0cd728e3e/Screenshot%202026-12-23%20062355.jpg",
+  "雪铁龙的周末绕路计划",
+  "BETC Paris 把三款车开上乡间小路，让一次临时转弯带出下一个意外相遇。",
+  {
+   "w": 1606,
+   "h": 1182,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 18
+  }
+ ],
+ [
+  "Ads of the World",
+  "Movistar: Hide Your Gifts",
+  "Movistar's Christmas present is so good, everyone else ditches theirs.",
+  "https://www.adsoftheworld.com/campaigns/hide-your-gifts",
+  "2026-12-23",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBdzRqRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--75e1a68b1ab35bffe55e2995cba0dbaa5b798e58/hide-your-gifts-thumb.jpg",
+  "他的礼物太好了，快把我的藏起来",
+  "Movistar 的两支秘鲁节日喜剧广告，把交换礼物时的尴尬拍成一场藏东西的比赛。",
+  {
+   "w": 1088,
+   "h": 816,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 24
+  }
+ ],
+ [
+  "Ads of the World",
+  "Andreas the Robot",
+  "Andreas the Robot is left in charge of generating ideas while the team takes a holiday break.",
+  "https://www.adsoftheworld.com/campaigns/andreas-the-robot",
+  "2026-12-23",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBK2tpRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--ff148e8bf45ef35e73e987bdf84ea5932c885cf1/Screenshot%202026-12-23%20055140.jpg",
+  "放假期间，请让机器人想创意",
+  "希腊创意公司 The Newtons Laboratory 让机器人 Andreas 在假期接手提案，回应创意工作里的种种否定。",
+  {
+   "w": 1296,
+   "h": 1066,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 32
+  }
+ ],
+ [
   "The B1M",
   "Inside The World's Biggest Abandoned Buildings",
   "Frozen in time. Step inside the world's most fascinating abandoned buildings.",
@@ -313,6 +413,21 @@
    "w": 1600,
    "h": 900,
    "src": "https://motionographer.com/wp-content/uploads/2026/12/alireza-moradpour-nourison-holiday-mess-house.jpg"
+  }
+ ],
+ [
+  "Mossy Earth",
+  "We built a coral reef - now it has sharks..?",
+  "A field film about a coral reef restoration project in Indonesia.",
+  "https://www.youtube.com/watch?v=x73ZCZsZw0I",
+  "2026-12-22",
+  "https://i.ytimg.com/vi/x73ZCZsZw0I/hqdefault.jpg",
+  "人造珊瑚礁建成后，鲨鱼来了",
+  "Mossy Earth 用 16 分钟的水下纪录影像追踪珊瑚礁修复后逐渐回归的动物。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 35
   }
  ],
  [
@@ -360,6 +475,23 @@
    "src": "",
    "added": "2026-12-30T11:33:16+08:00",
    "slot": 36
+  }
+ ],
+ [
+  "Ads of the World",
+  "Starbucks: We Make the Coffee. You Make It Starbucks",
+  "Starbucks has introduced a new brand platform across the Middle East and North Africa, “We Make the Coffee.",
+  "https://www.adsoftheworld.com/campaigns/we-make-the-coffee-you-make-it-starbucks",
+  "2026-12-21",
+  "https://www.adsoftheworld.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNVFmRkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--9dda3ec8384b6e8239069b85a97f49b5e07724b8/Screenshot%202026-12-21%20075314.jpg",
+  "星巴克的主角是走进门的人",
+  "Impact BBDO 为星巴克拍摄日常群像，讲述顾客怎样改变一家社区咖啡馆的气氛。",
+  {
+   "w": 1054,
+   "h": 748,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 39
   }
  ],
  [
@@ -873,6 +1005,21 @@
   }
  ],
  [
+  "Practical Engineering",
+  "The Secret Pipe Saving Europe’s Most Fairytale Lake",
+  "A look at the pipe protecting Lake Bled, a lake in the Julian Alps in Slovenia.",
+  "https://www.youtube.com/watch?v=WH4E2UaiTiQ",
+  "2026-12-15",
+  "https://i.ytimg.com/vi/WH4E2UaiTiQ/hqdefault.jpg",
+  "布莱德湖底，藏着一根什么管道？",
+  "从斯洛文尼亚的湖泊地形讲到水体循环，看湖底管道如何改善深层水质。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 14
+  }
+ ],
+ [
   "The B1M",
   "Inside the $11BN Plan to Transform 'The Worst Place on Earth'",
   "New York City is finally getting rid of one of its most hated buildings.",
@@ -1053,6 +1200,22 @@
   }
  ],
  [
+  "AirPano",
+  "Northern Ural Mountains. VR 8K relaxation",
+  "Among the boundless Ural taiga, where trees stand like guardians of the ancient world, a Remembered Stone hides - one of the most expressive peaks of the Perm Region in Russia.",
+  "https://www.youtube.com/watch?v=PNb4-6pKm94",
+  "2026-12-11",
+  "https://i.ytimg.com/vi/PNb4-6pKm94/hqdefault.jpg",
+  "乌拉尔山脉的冬天｜8K 全景",
+  "AirPano 从积雪覆盖的针叶林升向裸露的山峰，呈现山体与林海的尺度变化。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 41,
+   "preview": "https://airpano.com/files/360video/vr-southern-ural/images/image1.jpg"
+  }
+ ],
+ [
   "BBC Earth",
   "Nature's Most Spectacular Moments in 4K | BBC Earth",
   "When a meerkat sentry spots a ‘fake’ intruder, the mob must unite to ward off the threat. Meanwhile, a cuttlefish uses a clever trick to hypnotise crabs by changing their skin colour.",
@@ -1197,6 +1360,23 @@
    "src": "",
    "added": "2026-12-30T11:33:16+08:00",
    "slot": 34
+  }
+ ],
+ [
+  "befores & afters",
+  "Making directly 3D printed prosthetics make-up effects for ‘Wicker’",
+  "Behind Wētā Workshop’s 3D printed weaving for Wicker Husband.",
+  "https://beforesandafters.com/2026/12/09/making-directly-3d-printed-prosthetics-make-up-effects-for-wicker/",
+  "2026-12-09",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/7_The-Wicker-Husband_On-Set_Olivia-Colman-and-Alexander-Skarsgard-Pictured.jpg",
+  "3D 打印怎样做出编织皮肤？",
+  "维塔工作室为《Wicker》制作假体化妆效果，把编织纹理直接打印出来。",
+  {
+   "w": 1280,
+   "h": 853,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 43
   }
  ],
  [
@@ -1486,6 +1666,57 @@
   }
  ],
  [
+  "befores & afters",
+  "Get your mind blown",
+  "The slit-scan photography behind the incredible Stargate sequence effect in 2001: A Space Odyssey.",
+  "https://beforesandafters.com/2026/12/05/get-your-mind-blown/",
+  "2026-12-05",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/stargatethumb.jpg",
+  "《2001 太空漫游》的星门是怎样拍出来的？",
+  "回看狭缝扫描摄影如何把光线拉成长长的轨迹，形成星门段落的纵深感。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 9
+  }
+ ],
+ [
+  "befores & afters",
+  "The puppets, special effects and CGI of ‘Gnomes’",
+  "Behind the scenes with the VFX supervisor Denis Baudin.",
+  "https://beforesandafters.com/2026/12/05/the-puppets-special-effects-and-cgi-of-gnomes/",
+  "2026-12-05",
+  "https://beforesandafters.com/wp-content/uploads/2026/11/gnomesfeatured.jpg",
+  "《Gnomes》里的小人是怎么动起来的？",
+  "从木偶、现场特殊效果到数字角色，看看三种制作方式如何在同一部电影里配合。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 25
+  }
+ ],
+ [
+  "Stash",
+  "Studio Moebius Sharpens the Look for House of Malhotra",
+  "Founder/director Nikunj Patel and his team at Studio Moebius in Mumbai lean into their country's cultural complexities in this snappy and vibrant animated brand film for venerable Indian shaving/grooming…",
+  "https://www.stashmedia.tv/studio-moebius-sharpens-the-look-for-house-of-malhotra/",
+  "2026-12-05",
+  "https://www.stashmedia.tv/wp-content/uploads/House-of-Malhotra-animated-brand-film-by-Studio-Moebius-STASH-MAGAZINE6.jpg",
+  "印度剃须品牌的手绘万花筒",
+  "孟买 Studio Moebius 为 House of Malhotra 设计色彩浓烈的动画广告，在图案和人物间快速切换。",
+  {
+   "w": 2389,
+   "h": 1344,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 26
+  }
+ ],
+ [
   "Kurzgesagt",
   "There Is a Secret World Beneath Your Feet!",
   "There is a whole secret world beneath your feet! It's full of bacteria and funghi which work together to make the soil a friendly place for the growing plants, but in order to grow the plants we use for…",
@@ -1663,6 +1894,91 @@
   }
  ],
  [
+  "Stash",
+  "Get Lost in Danil Krivoruchko’s New “Organic Growth: Borrowed Matter” Project",
+  "Emmy-nominated veteran digital artist Danil Krivoruchko, best-known for his mastery of procedural CG, just dropped us his latest passion project, a fascinating and impossibly intricate travel-based 3D…",
+  "https://www.stashmedia.tv/get-lost-in-danil-krivoruchkos-new-organic-growth-borrowed-matter-project/",
+  "2026-12-03",
+  "https://www.stashmedia.tv/wp-content/uploads/Organic-Growth-Borrowed-Matter-Short-Film-by-Danil-Krivoruchko-_-STASH-MAGAZINE8.jpg",
+  "让旅行中的形态重新生长",
+  "Danil Krivoruchko 的程序化三维实验《借来的物质》，让细小的有机结构不断聚集、蔓延。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 2
+  }
+ ],
+ [
+  "Stash",
+  "BUCK Helps Spark Stop Scammers (Mini and Otherwise)",
+  "ECD Gareth O'Brien and the animation crew at BUCK in Sydney channel the spirit of the studio's two Love, Death + Robots \"Mini\" segments (watch here and here ) in this hoot for New Zealand telecom provider…",
+  "https://www.stashmedia.tv/buck-helps-spark-stop-scammers-mini-and-otherwise/",
+  "2026-12-03",
+  "https://www.stashmedia.tv/wp-content/uploads/Spark-NZ-Prove-Better-commercial-by-BUCK-STASH-MAGAZINE2.jpg",
+  "BUCK 把一场骗局拍成微缩城市",
+  "BUCK 悉尼团队为新西兰电信品牌 Spark 制作动画广告，用俯视镜头和微缩人物表现诈骗场面。",
+  {
+   "w": 2389,
+   "h": 1344,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 10
+  }
+ ],
+ [
+  "befores & afters",
+  "Photography of miniature sets helped build Ginza in ‘Godzilla Minus Zero’",
+  "See how in this new featurette.",
+  "https://beforesandafters.com/2026/12/03/photography-of-miniature-sets-helped-build-ginza-in-godzilla-minus-zero/",
+  "2026-12-03",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/GODZILLA-MINUS-ZERO-_-Behind-The-Scenes-Ginza-Set-0-50-screenshot.jpg",
+  "一座微缩银座，如何变成电影里的城市？",
+  "《哥斯拉 Minus Zero》制作特辑展示如何拍摄缩尺街景，再将模型摄影用于最终视效。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 16
+  }
+ ],
+ [
+  "befores & afters",
+  "A breakdown of all the main VFX scenes in ‘The Odyssey’",
+  "A deep dive into the Cyclops puppet, 2D eye comp, how Circe turned the men into pigs, the full-scale and miniature boat, and more.",
+  "https://beforesandafters.com/2026/12/03/a-breakdown-of-all-the-main-vfx-scenes-in-the-odyssey/",
+  "2026-12-03",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/173_CT-12077CC.jpg",
+  "《奥德赛》的独眼巨人和两艘船",
+  "拆解巨型木偶的眼部合成，以及全尺寸船体与微缩模型怎样接成同一个航海场景。",
+  {
+   "w": 1280,
+   "h": 853,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 31
+  }
+ ],
+ [
+  "Stash",
+  "Retail Personality: Polyester’s Weekend Characters",
+  "Toronto animation studio Polyester launched their retail shop Weekend Characters in 2023 with a manic mix of live action and animation, and just dropped this cute follow-up for the Kensington Market outpost.",
+  "https://www.stashmedia.tv/retail-personality-polyesters-weekend-characters/",
+  "2026-12-03",
+  "https://www.stashmedia.tv/wp-content/uploads/Promo-for-Weekend-Characters-retail-store-by-Polyester-Studio-_-STASH-MAGAZINE7.jpg",
+  "动画角色闯进多伦多街头",
+  "Polyester 为自家商店 Weekend Characters 制作的短片，把二维动画人物放进实拍街景。",
+  {
+   "w": 1920,
+   "h": 1081,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 42
+  }
+ ],
+ [
   "Directors Notes",
   "Molly Manners Captures Friendship, First Love and the Bittersweet Magic of Adolescence in ‘Extra Geography’",
   "Summer haze, hormones & teenage blues: Molly Manners turns love into a lesson to be mastered in her 5X BIFA nominated girlhood feature debut.",
@@ -1675,6 +1991,40 @@
    "w": 2000,
    "h": 1197,
    "src": ""
+  }
+ ],
+ [
+  "Stash",
+  "Suddenly, the iPhone 17 Pro Feels Impossibly Cool",
+  "Seoul-based 3D artist Kiseong Jeong (aka Visual Tense) teams with Paris-based sound designer/composer Gaspard Caens (aka Solter) for a personal R&D project that looks and sounds as good as any…",
+  "https://www.stashmedia.tv/suddenly-the-iphone-17-pro-feels-impossibly-cool/",
+  "2026-12-02",
+  "https://www.stashmedia.tv/wp-content/uploads/iPhone-17-Pro-spec-spot-by-Visual-Tense-STASH-MAGAZINE5.jpg",
+  "给 iPhone 17 Pro 拍一支黑白概念片",
+  "三维艺术家 Kiseong Jeong 与声音设计师 Gaspard Caens 合作的个人实验，放大镜头模组的光影和机械细节。",
+  {
+   "w": 2389,
+   "h": 1344,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 20
+  }
+ ],
+ [
+  "Stash",
+  "Noma Bar & Ale Pixel Cultivate the UPSIDE of Chicken",
+  "New motion work from designer/illustrator/artist Noma Bar is too rare for my taste, so it was fabulous to uncover this film for UPSIDE Foods, produced thru Dutch Uncle and animated by frequent…",
+  "https://www.stashmedia.tv/noma-bar-ale-pixel-cultivate-the-upside-of-chicken/",
+  "2026-12-01",
+  "https://www.stashmedia.tv/wp-content/uploads/UPSIDE-Foods-Cultivated-Chicken-Brand-Film-by-Noma-Bar-STASH-MAGAZINE2.jpg",
+  "用负空间画一只鸡",
+  "Noma Bar 与 Ale Pixel 为 UPSIDE Foods 制作图形动画，借助留白与轮廓让画面在不同形状之间切换。",
+  {
+   "w": 2389,
+   "h": 1344,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 46
   }
  ],
  [
@@ -1740,6 +2090,91 @@
   }
  ],
  [
+  "Stash",
+  "Styleframe & V3 Visuals Blend Performance With Perfume In Spec Mercedes Spot",
+  "Frankfurt CG studio Styleframe teams with V3 Visuals in Istanbul for a dramatic spec spot merging the muscle of the Mercedes-AMG ONE hypercar with the sophistication of the marque's Club Black Eau de Parfum.",
+  "https://www.stashmedia.tv/styleframe-v3-visuals-blend-performance-with-perfume-in-spec-mercedes-spot/",
+  "2026-11-29",
+  "https://www.stashmedia.tv/wp-content/uploads/Mercedes-Club-Black-Eau-de-Parfum-spec-ad-by-Styleframe-V3-Visuals-_-STASH-MAGAZINE8.jpg",
+  "超跑与香水互换质感",
+  "Styleframe 和 V3 Visuals 的奔驰概念广告，把 AMG ONE 的速度感与 Club Black 香水的瓶身、光泽并置。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 29
+  }
+ ],
+ [
+  "Stash",
+  "The Art of Impact: Trizz Builds TaylorMade’s Beautiful Machine",
+  "Working with LA prodco The Ebeling Group and agency Zambezi, CD Oriol Puig and his CG motion team at Trizz in Barcelona transform the physics of ball and club into visual intrigue for US golf brand TaylorMade.",
+  "https://www.stashmedia.tv/the-art-of-impact-trizz-builds-taylormades-beautiful-machine/",
+  "2026-11-27",
+  "https://www.stashmedia.tv/wp-content/uploads/TaylorMade-Beautiful-Machine-ad-by-Trizz-STASH-MAGAZINE6.jpg",
+  "一次高尔夫击球，慢到能看见力",
+  "Trizz 为 TaylorMade 制作三维广告，把球杆与球碰撞的瞬间拆成一连串机械细节。",
+  {
+   "w": 2389,
+   "h": 1343,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 37
+  }
+ ],
+ [
+  "Stash",
+  "Iridescent Airlock: Antibody Opens Blade Runner 2099 Series",
+  "Mining a vocabulary of degraded analog video, protein imaging, and spectral data, Antibody opens Amazon's new Blade Runner 2099 series with an intriguing exercise in luminous abstraction and…",
+  "https://www.stashmedia.tv/iridescent-airlock-antibody-opens-blade-runner-2099-series/",
+  "2026-11-26",
+  "https://www.stashmedia.tv/wp-content/uploads/Blade-Runner-2099-Series-titles-by-Antibody-_-STASH-MAGAZINE9.jpg",
+  "用光谱和蛋白质影像做科幻片头",
+  "Antibody 为《银翼杀手 2099》设计片头，把模拟录像的失真、光谱数据与生物影像叠在一起。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 15
+  }
+ ],
+ [
+  "Short of the Week",
+  "The Wasp or The Sheer Beauty of Accepting Yourself",
+  "Frank is anxiously waiting for his medical results when the doctor delivers the diagnosis… it’s quite unexpected. He is 62% wasp! Left with more questions than answers, Frank is unable to process the news.",
+  "https://www.shortoftheweek.com/2026/11/26/the-wasp-or-the-sheer-beauty-of-accepting-yourself/",
+  "2026-11-26",
+  "https://media.shortverse.com/media/film/29978/1x1-W10=-1880d1970542b0c2696c2a33905cd989.jpg",
+  "检查结果显示，我有 62% 是黄蜂",
+  "一部荒诞喜剧短片。弗兰克等来一份意料之外的医学报告，开始重新认识自己。",
+  {
+   "w": 1500,
+   "h": 843,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 17
+  }
+ ],
+ [
+  "Stash",
+  "Foldable Fun: FOREAL Launches Samsung Galaxy Z Fold8",
+  "With a playful poke at Apple's better-late-than-never iPhone Duo, the team at FOREAL make the case for Samsung's seven-year head start in the bendable phone category in this global launch film for the…",
+  "https://www.stashmedia.tv/foldable-fun-foreal-launches-samsung-galaxy-z-fold8/",
+  "2026-11-26",
+  "https://www.stashmedia.tv/wp-content/uploads/Samsung-Galaxy-ZFold8-global-campaign-film-by-Foreal-STASH-MAGAZINE2.jpg",
+  "一次折叠，打开三星的产品世界",
+  "FOREAL 为 Galaxy Z Fold8 制作全球发布短片，用折叠动作和几何造型组织画面。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 34
+  }
+ ],
+ [
   "Kurzgesagt",
   "Something in Your Kitchen Could Save Millions of Lives!",
   "Your home is full of various food items, but some of them are genuine heroes, saving thousands of lives.",
@@ -1802,6 +2237,40 @@
   }
  ],
  [
+  "befores & afters",
+  "A visual journey through the miniatures of ‘Digger’",
+  "Miniature supervisor Simon Weisse breaks down the model builds for the film.",
+  "https://beforesandafters.com/2026/11/23/a-visual-journey-through-the-miniatures-of-digger/",
+  "2026-11-23",
+  "https://beforesandafters.com/wp-content/uploads/2026/11/IMG_9835.jpg",
+  "一条河谷，藏在微缩片场里",
+  "《Digger》模型主管 Simon Weisse 展示微缩布景的搭建过程，从近处的材质一直看到远山的比例。",
+  {
+   "w": 1280,
+   "h": 853,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 4
+  }
+ ],
+ [
+  "befores & afters",
+  "All the invisible effects in ‘Ted Lasso’, season 4",
+  "Go behind the scenes, with tons of before/after images.",
+  "https://beforesandafters.com/2026/11/21/all-the-invisible-effects-in-ted-lasso-season-4/",
+  "2026-11-21",
+  "https://beforesandafters.com/wp-content/uploads/2026/11/tedlasso_featured.jpg",
+  "《足球教练》里看不出的特效",
+  "第四季幕后通过合成前后对照，展示球场、观众和人物动作怎样被放进同一画面。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 38
+  }
+ ],
+ [
   "Motionographer",
   "AH&Co. Studio | Birkenstock India’s Journey",
   "Watch the full film on Vimeo 65+ stores. Countless steps. One enduring journey across India.",
@@ -1819,6 +2288,23 @@
   }
  ],
  [
+  "Motionographer",
+  "The Long Way to “I Do”: A Porsche Love Story, Hand-Painted Frame by Frame",
+  "Director Em Cooper turns a restored 1966 Porsche 912 and the couple who rebuilt it into a moving oil painting.",
+  "https://motionographer.com/news/porsche-the-long-way-to-i-do-em-cooper-tonic-dna/",
+  "2026-11-19",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/11/porsche-the-long-way-to-i-do-film-still.png?fit=700%2C392&quality=80&ssl=1",
+  "一辆保时捷，逐帧画成的爱情故事",
+  "导演 Em Cooper 把一对伴侣修复 1966 年保时捷 912 的经历，画成了会动的油画。",
+  {
+   "w": 2402,
+   "h": 1346,
+   "src": "https://motionographer.com/wp-content/uploads/2026/11/porsche-the-long-way-to-i-do-film-still.png",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 1
+  }
+ ],
+ [
   "Kurzgesagt",
   "How Many People Can You Feed with a Dollar?",
   "One in three people can’t afford a healthy meal. Even if you eat enough calories, not getting enough micronutrients can be deadly, so fortifying foods can help fix this for a small cost.",
@@ -1832,6 +2318,55 @@
    "h": 720,
    "src": "https://i.ytimg.com/vi/39Hc0MZtE4w/maxresdefault.jpg",
    "added": "2026-12-30T11:20:32+08:00"
+  }
+ ],
+ [
+  "Practical Engineering",
+  "Why Are There So Many Different Transmission Towers?",
+  "How the design of transmission towers changes to meet different requirements.",
+  "https://www.youtube.com/watch?v=rj-G_gmFWtE",
+  "2026-11-17",
+  "https://i.ytimg.com/vi/rj-G_gmFWtE/hqdefault.jpg",
+  "输电塔为什么有这么多种形状？",
+  "从电线布局到承力方式，比较不同输电塔的结构与用途。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 44
+  }
+ ],
+ [
+  "Short of the Week",
+  "Beast of the Seine",
+  "Inspired by a 1908 New York Times article that director Jon Portman describes as alternately “…hilarious, unsettling, and kinda heartbreaking…” Beast of the Seine is an animated short that masterfully…",
+  "https://www.shortoftheweek.com/2026/11/16/beast-of-the-seine/",
+  "2026-11-16",
+  "https://media.shortverse.com/media/film/29414/1x1-W10=-d44d19eb98b2a2a8dbfaf83ea0656222.jpg",
+  "塞纳河畔的怪兽",
+  "一只狗意外成了村庄的英雄。导演 Jon Portman 将一则 1908 年的报道改编成 13 分钟的混合媒介动画。",
+  {
+   "w": 3840,
+   "h": 2160,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 3
+  }
+ ],
+ [
+  "Motionographer",
+  "DissEmbargo | F1 2026 Opening Titles – Making of",
+  "DissEmbargo shares the CG process behind the F1 2026 opening titles, created in collaboration with Formula 1’s in-house creative team.",
+  "https://motionographer.com/quickie/dissembargo-f1-2026-opening-titles-making-of/",
+  "2026-11-16",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/11/dissembargo-f1-2026-marketing.png?fit=700%2C394&quality=80&ssl=1",
+  "F1 2026 片头的三维制作过程",
+  "DissEmbargo 与 F1 内部创意团队合作，展示赛车造型和片头动画如何从三维场景走向成片。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/11/dissembargo-f1-2026-marketing.png",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 23
   }
  ],
  [
@@ -1867,6 +2402,40 @@
   }
  ],
  [
+  "Motionographer",
+  "DENEB | Jules Guérin",
+  "",
+  "https://motionographer.com/quickie/deneb-jules-guerin/",
+  "2026-11-04",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/11/deneb-jules-guerin-01.jpg?fit=700%2C394&quality=89&ssl=1",
+  "从星云到生命｜DENEB",
+  "Jules Guérin 的实验动画把程序化运动、二维手绘和三维合成放在一起，从宇宙尺度进入有机世界。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/11/deneb-jules-guerin-01.jpg",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 19
+  }
+ ],
+ [
+  "Short of the Week",
+  "Penny, Here",
+  "After half a century in Big Sur, a 95-year-old student of Hafiz turns toward the unknown by improvising at the piano.",
+  "https://www.shortoftheweek.com/2026/11/02/penny-here/",
+  "2026-11-02",
+  "https://www.shortoftheweek.com/wp-content/uploads/2026/11/Penny-plays.jpeg",
+  "95 岁的她，坐在钢琴前即兴演奏",
+  "纪录短片《Penny, Here》拍摄一位在大瑟尔生活了半世纪的老人，以及她与音乐相处的日常。",
+  {
+   "w": 4096,
+   "h": 2160,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 30
+  }
+ ],
+ [
   "Atlas Pro",
   "Atlas of Rainforests",
   "",
@@ -1883,6 +2452,23 @@
   }
  ],
  [
+  "Motionographer",
+  "Lorem Ipsum Rap | F&C ai Lab",
+  "",
+  "https://motionographer.com/quickie/lorem-ipsum-rap-fc-ai-lab/",
+  "2026-10-22",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/Lorem_Ipsum_02-ezgif.com-overlay.jpg?fit=700%2C394&quality=89&ssl=1",
+  "把设计占位符拍成说唱 MV",
+  "F&C ai Lab 的 AI 动画《Lorem Ipsum Rap》用 Midjourney 生成插画，再用 Seedance 制作动态段落。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/Lorem_Ipsum_02-ezgif.com-overlay.jpg",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 8
+  }
+ ],
+ [
   "The B1M",
   "Why Barcelona’s Sagrada Família (Still) Isn’t Finished",
   "An exploration of the construction and architecture of the Sagrada Família.",
@@ -1893,6 +2479,23 @@
   "从巴塞罗那的城市天际线切入，看塔楼结构、建筑细节和持续百余年的施工过程。",
   {
    "added": "2026-12-30T15:35:16+08:00"
+  }
+ ],
+ [
+  "Motionographer",
+  "The Continuous Thread | Tomakti Studio",
+  "Dimitrios Sakkas and Tomakti Studio journey from the Big Bang to a quiet mountain peak in The Continuous Thread, with music by Blakk Harbor and sound design by Sotiris Laskaris.",
+  "https://motionographer.com/quickie/the-continuous-thread-tomakti-studio/",
+  "2026-10-19",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/The-Continuous-Thread-Tomakti-cosmos.png?fit=700%2C298&quality=80&ssl=1",
+  "从宇宙大爆炸，到一座安静的山峰",
+  "Tomakti Studio 的《连续的线》用动画串起漫长的时间跨度，最后把镜头落在山巅。",
+  {
+   "w": 1920,
+   "h": 816,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/The-Continuous-Thread-Tomakti-cosmos.png",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 33
   }
  ],
  [
@@ -1913,6 +2516,23 @@
   }
  ],
  [
+  "Motionographer",
+  "Hypersail | FutureDeluxe",
+  "FutureDeluxe takes Ferrari from racetrack to water in a cinematic livery launch film for Hypersail.",
+  "https://motionographer.com/quickie/hypersail-futuredeluxe/",
+  "2026-10-16",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/Hypersail-FutureDeluxe-cover-scaled.jpg?fit=700%2C394&quality=89&ssl=1",
+  "法拉利从赛道驶向水面",
+  "FutureDeluxe 为 Hypersail 制作涂装发布片，把赛车的速度感移到帆船与海面上。",
+  {
+   "w": 2560,
+   "h": 1440,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/Hypersail-FutureDeluxe-cover-scaled.jpg",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 40
+  }
+ ],
+ [
   "Directors Notes",
   "Sam Baron Unearths an Elegiac Reckoning Within a Decade of Doomsday Predictions in ‘Everything Will Be Totally Fine’",
   "Ten years ago, Sam Baron asked loved ones to predict 2026. Now he confronts the messy, unscripted grief for his late mum hidden in the footage all along.",
@@ -1927,6 +2547,23 @@
    "src": "",
    "added": "2026-12-30T11:33:16+08:00",
    "slot": 44
+  }
+ ],
+ [
+  "Motionographer",
+  "What Is Dyslexia? | Art&Graft",
+  "Art&Graft and director Kyra Bartley follow Lola through a painterly animated world in a film for Made By Dyslexia.",
+  "https://motionographer.com/quickie/what-is-dyslexia-artgraft/",
+  "2026-10-14",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/What-Is-Dyslexia-ArtGraft-D_026.jpg?fit=700%2C394&quality=89&ssl=1",
+  "走进一个阅读障碍孩子的世界",
+  "Art&Graft 和导演 Kyra Bartley 让女孩 Lola 穿过绘画般的动画场景，表现她阅读文字时的感受。",
+  {
+   "w": 1800,
+   "h": 1013,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/What-Is-Dyslexia-ArtGraft-D_026.jpg",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 45
   }
  ],
  [
@@ -1964,6 +2601,56 @@
   }
  ],
  [
+  "Motionographer",
+  "OROBORO | Anna Huijun Wang",
+  "Anna Huijun Wang explores identity through a character’s transformation across cel animation, 2D Motion Design and 3D.",
+  "https://motionographer.com/quickie/oroboro-anna-huijun-wang/",
+  "2026-10-12",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/OROBORO-Anna-Wang-02.png?fit=700%2C394&quality=80&ssl=1",
+  "一个人物，三种动画语言",
+  "Anna Huijun Wang 的《OROBORO》让角色在赛璐璐动画、二维动态图形和三维空间之间不断变形。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/OROBORO-Anna-Wang-02.png",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 28
+  }
+ ],
+ [
+  "AirPano",
+  "Huangshan mountains, China. 8K VR meditation",
+  "Welcome to the Huangshan Mountains, which translates as Yellow Mountains. Since 1990, Huangshan has been a UNESCO World Heritage Site.",
+  "https://www.youtube.com/watch?v=6ANT8-LTQiU",
+  "2026-10-09",
+  "https://i.ytimg.com/vi/6ANT8-LTQiU/hqdefault.jpg",
+  "黄山之巅｜8K 全景航拍",
+  "AirPano 把视角放在黄山的峰林之间。打开 YouTube 原片，拖动画面可以环顾周围的山谷。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 7,
+   "preview": "https://airpano.com/files/360video/vr-huangshan-2026/images/image1.jpg"
+  }
+ ],
+ [
+  "Motionographer",
+  "Diptyque “Médicis” | Chris Ullens",
+  "Chris Ullens turns the making of Diptyque’s wax Médicis vase into a miniature stop-motion workshop.",
+  "https://motionographer.com/quickie/diptyque-medicis-chris-ullens/",
+  "2026-10-08",
+  "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/10/Diptyque-Medicis-Chris-Ullens-01.jpeg?fit=700%2C394&quality=89&ssl=1",
+  "Diptyque 的迷你制蜡工厂",
+  "导演 Chris Ullens 用定格动画呈现 Médicis 蜡制花瓶的制作过程，一群小工匠在微缩作坊里分工协作。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/10/Diptyque-Medicis-Chris-Ullens-01.jpeg",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 12
+  }
+ ],
+ [
   "Directors Notes",
   "Subverting Stereotypes and Capturing the Authentic Drunken Perspective in Daniel Chisholm’s Dizzying ‘Don’t Puke’",
   "Daniel Chisholm distils the disorientating, woozy sensation of being smashed into a comic odyssey that lets audiences experience the drunkest night ever.",
@@ -1978,6 +2665,21 @@
    "src": "",
    "added": "2026-12-30T11:33:16+08:00",
    "slot": 32
+  }
+ ],
+ [
+  "AirPano",
+  "360 Virtual Tour №14. Caldera Uzon, Kamchatka",
+  "Welcome to the caldera of the extinct Uzon volcano — one of the most unusual places in Russia.",
+  "https://www.youtube.com/watch?v=bad23MCa8no",
+  "2026-10-03",
+  "https://i.ytimg.com/vi/bad23MCa8no/hqdefault.jpg",
+  "飞越堪察加的乌宗火山口",
+  "AirPano 的 360° 全景影像带你俯瞰火山塌陷后形成的巨大盆地，沿着山脊观察地貌。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 22
   }
  ],
  [
@@ -2075,6 +2777,106 @@
   "从河口地形和两岸道路看大桥选址，再看桥塔、斜拉索和桥面如何组成完整结构。",
   {
    "added": "2026-12-30T15:35:16+08:00"
+  }
+ ],
+ [
+  "fxguide",
+  "Inside DNEG’s Invisible Effects for Citadel Season 2",
+  "DNEG'S Daniel Baldwin on the fire, full-CG crashes, seamless camera handoffs, and more on the invisible effects for Citadel Season 2.",
+  "https://www.fxguide.com/fxfeatured/inside-dnegs-invisible-effects-for-citadel-season-2/",
+  "2026-08-11",
+  "https://www.fxguide.com/wp-content/uploads/2026/08/fxg-featured-Citadel.jpg",
+  "《堡垒》第二季的隐形剪辑",
+  "DNEG 的视效拆解涉及火焰、全 CG 撞车镜头和摄像机之间的无缝衔接。",
+  {
+   "w": 2000,
+   "h": 1000,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 47
+  }
+ ],
+ [
+  "Practical Engineering",
+  "What's Under Your Feet in New York City?",
+  "Exploring utility infrastructure underneath New York City streets.",
+  "https://www.youtube.com/watch?v=Iclf_JnPkKw",
+  "2026-07-21",
+  "https://i.ytimg.com/vi/Iclf_JnPkKw/hqdefault.jpg",
+  "把纽约街道切开，地下藏着什么？",
+  "Practical Engineering 沿街道向下梳理城市的地下管网与基础设施。",
+  {
+   "check": true,
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 27
+  }
+ ],
+ [
+  "Directors Notes",
+  "Live-Action Grime Meets Hand-Drawn Whimsy in Cameron Macgowan’s Silent Eco-Fable of Scavengers and Sprouts ‘Seed’",
+  "Shot with friends in Kananaskis wilderness dressed in scavenged junk, Cameron Macgowan's charming wordless short grew through years of unhurried collaboration.",
+  "https://directorsnotes.com/2026/07/10/cameron-macgowan-seed/",
+  "2026-07-10",
+  "https://directorsnotes.com/wp-content/uploads/2026/07/seed_01.jpg",
+  "《种子》｜废料做的角色和手绘嫩芽",
+  "Cameron Macgowan 在加拿大荒野拍摄无对白寓言，把拾来的废料、实拍人物和手绘动画拼进同一片风景。",
+  {
+   "w": 2000,
+   "h": 833,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 21
+  }
+ ],
+ [
+  "Directors Notes",
+  "Freddie Leyden Channels the Unspoken Grief of Rural Irish Men Into Ghostly Surreal Dance Film ‘FARMERS!?’",
+  "Freddie Leyden asks where grief goes when a man has no outlet for it, answering with dance, folklore and the uncanny beauty of rural Irish life.",
+  "https://directorsnotes.com/2026/07/06/freddie-leyden-farmers/",
+  "2026-07-06",
+  "https://directorsnotes.com/wp-content/uploads/2026/07/farmers_04a.jpg",
+  "农场上的舞蹈，讲述说不出口的悲伤",
+  "Freddie Leyden 在爱尔兰乡间拍摄舞蹈短片《FARMERS!?》，用民间传说和身体动作表现失去亲人的感受。",
+  {
+   "w": 2000,
+   "h": 1000,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 36
+  }
+ ],
+ [
+  "Directors Notes",
+  "Exploring Survival Mechanisms and Resilience in Laurence Thérien’s Annecy-Winning Short Film ‘Ball Face’",
+  "Fresh from winning the Cristal for a Graduation Film at the 2026 Annecy Festival, Laurence Thérien joins us to discuss RCA short film 'Ball Face'.",
+  "https://directorsnotes.com/2026/07/03/laurence-therien-ball-face/",
+  "2026-07-03",
+  "https://directorsnotes.com/wp-content/uploads/2026/07/ball_face_laurence_therien_05a.jpg",
+  "黏土做的脸，变形的童年",
+  "劳伦斯·泰里安的《Ball Face》用黏土变形表现成长中的脆弱，获安纳西动画节毕业作品水晶奖。",
+  {
+   "w": 2000,
+   "h": 1123,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 5
+  }
+ ],
+ [
+  "Directors Notes",
+  "10 Astonishing Animations from Annecy’s 50th Edition",
+  "DN takes a closer look at the 2026 short film programme at Annecy, selecting 10 wondrous titles for you to keep an eye out for.",
+  "https://directorsnotes.com/2026/06/26/annecy-2026-best-shorts/",
+  "2026-06-26",
+  "https://directorsnotes.com/wp-content/uploads/2026/06/cosmonauts_annecy_2026.jpg",
+  "安纳西动画节的十部短片",
+  "Directors Notes 从第 50 届安纳西动画节的短片单元中选出十部作品。",
+  {
+   "w": 2000,
+   "h": 1500,
+   "src": "",
+   "added": "2026-12-30T15:53:55+08:00",
+   "slot": 48
   }
  ],
  [

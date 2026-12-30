@@ -273,6 +273,7 @@ def update(old):
             print(f"::notice title=Sources::Kept/received before deduplication: {report}", flush=True)
         if not any(batches):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
+        epic_added = False
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):
             video = (row[0], row[1].casefold(), row[4])
             if row[3] in undated and row[4] and row[0] == undated[row[3]][0]:
@@ -280,7 +281,11 @@ def update(old):
                 videos.add(video)
             if row[0] in CHANNELS and video in videos:
                 continue
+            if row[0] == "Epic Spaceman" and epic_added:
+                continue
             if row[3] not in known and keep(row):
+                if row[0] == "Epic Spaceman":
+                    epic_added = True
                 if row[0] in CHANNELS:
                     videos.add(video)
                 known.add(row[3])

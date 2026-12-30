@@ -8,6 +8,37 @@ from selection import keep
 
 
 class Selection(unittest.TestCase):
+    def test_epic_limit_applies_to_new_titles_only(self):
+        def item(source, key):
+            return [source, "A journey through space " + key, "", "https://example.org/" + key,
+                    "2026-11-01", "https://example.org/cover.jpg"]
+
+        old = item("Epic Spaceman", "first") + ["太空之旅", ""]
+        feeds = {"Epic Spaceman": [old[:6], item("Epic Spaceman", "second"),
+                                  item("Epic Spaceman", "third")],
+                 "Stash": [item("Stash", "fourth"), item("Stash", "fifth")]}
+        with patch("update.SOURCES", feeds), \
+             patch("update.source", side_effect=lambda name, known: (feeds[name], "")), \
+             patch("update.translate", side_effect=lambda rows: [r.extend(r[1:3]) for r in rows]), \
+             patch("update.measure", side_effect=lambda row: row):
+            rows = update.update([old])
+        self.assertEqual({r[3].split("/")[-1] for r in rows}, {"first", "second", "fourth", "fifth"})
+        self.assertIn(old, rows)
+
+    def test_cover_recheck_keeps_batch_order(self):
+        row = ["AirPano", "Mountain", "", "", "2026-11-01",
+               "https://i.ytimg.com/vi/Aa1234567_Z/hqdefault.jpg", "山脉", "",
+               {"added": "2026-12-30T15:53:55+08:00", "slot": 7, "check": True}]
+        with patch("covers.dimensions", return_value=(0, 0)):
+            update.measure(row)
+        self.assertTrue(row[8]["check"])
+        with patch("covers.dimensions", return_value=(1280, 720)):
+            update.measure(row)
+        self.assertEqual(len(row), 9)
+        self.assertEqual(row[8], {"added": "2026-12-30T15:53:55+08:00", "slot": 7,
+                                 "w": 1280, "h": 720,
+                                 "src": "https://i.ytimg.com/vi/Aa1234567_Z/maxresdefault.jpg"})
+
     def test_excludes_commentary_and_politics_in_any_format(self):
         for title, desc in [
             ("VFX Podcast", "behind the scenes"),
