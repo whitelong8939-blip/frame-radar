@@ -48,7 +48,7 @@ def fetch(url, output=None):
             "--max-filesize", "100000000" if output else "6000000"]
     if output:
         args += ["--retry", "2", "-o", str(output)]
-    return subprocess.check_output(args + ["--", url])
+    return subprocess.check_output(args + ["--", url], stderr=subprocess.PIPE)
 
 
 def text(raw):
@@ -84,18 +84,36 @@ def video_summary(name, raw):
     return ""
 
 
+def failure_code(exc):
+    if isinstance(exc, subprocess.CalledProcessError):
+        status = re.search(rb"returned error: (\d{3})", exc.stderr or b"")
+        return "HTTP " + status[1].decode() if status else f"curl {exc.returncode}"
+    return type(exc).__name__
+
+
+def feed_bytes(name):
+    try:
+        return fetch(SOURCES[name])
+    except subprocess.CalledProcessError as exc:
+        if name not in CHANNELS or failure_code(exc) not in ("HTTP 404", "HTTP 500", "HTTP 502", "HTTP 503"):
+            raise
+        # An uploads playlist is another public Atom feed for this channel.
+        return fetch("https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + CHANNELS[name][2:])
+
+
 def items(name):
-    raw = fetch(SOURCES[name])
+    raw = feed_bytes(name)
     if name == "Motionographer":
         # Unescaped query string separators in media:content URLs.
         raw = re.sub(rb'&(?!amp;|lt;|gt;|#|quot;|apos;)', b'&amp;', raw)
     feed = ET.fromstring(raw)
     if name in CHANNELS:
-        if name in macro.CHANNELS:
-            channel_id = feed.findtext("{*}channelId", "")
-            if channel_id not in (CHANNELS[name], CHANNELS[name][2:]):
-                raise ValueError("Unexpected channel ID")
+        channel_id = feed.findtext("{*}channelId") or feed.findtext("{*}author/{*}uri", "").split("/")[-1]
         for entry in feed.findall("{*}entry")[:10]:
+            if name in macro.CHANNELS:
+                owner = entry.findtext("{*}channelId") or channel_id
+                if owner not in (CHANNELS[name], CHANNELS[name][2:]):
+                    raise ValueError("Unexpected channel ID")
             vid = entry.findtext("{*}videoId", "")
             if not re.fullmatch(r"[\w-]{11}", vid):
                 continue
@@ -127,7 +145,7 @@ def source(name):
         print(name, len(rows), flush=True)
         return rows
     except Exception as exc:
-        print(name, str(exc), file=sys.stderr)
+        print(f"::notice title=Source unavailable::{name} · {failure_code(exc)}", flush=True)
         return []
 
 
@@ -180,6 +198,9 @@ def update(old):
     new = []
     with cf.ThreadPoolExecutor(4) as pool:
         batches = list(pool.map(source, SOURCES))
+        report = ", ".join(f"{name} {sum(keep(r) for r in batch)}/{len(batch)}"
+                           for name, batch in zip(SOURCES, batches) if name in CHANNELS)
+        print(f"::notice title=YouTube videos before deduplication::Kept/received: {report}", flush=True)
         if not any(batches):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):
