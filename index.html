@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>FRAME · 影像雷达</title>
+<style>
+*{box-sizing:border-box}body{background:#101112;color:#fafafa;margin:auto;width:92%;max-width:1280px;font:15px/1.6 system-ui}header,nav,footer,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0}b{font:bold 25px Arial;letter-spacing:-1px;margin-right:auto}em,small{color:#d4fc65;font:600 12px monospace;letter-spacing:1px}button,a,input,textarea,select{color:inherit;background:#232527;border:1px solid #38393b;border-radius:22px;padding:8px 14px;text-decoration:none;font:inherit;font-size:14px}button,a,select{cursor:pointer}button:hover,a:hover,.on{background:#d4fc65;color:#101112}section{position:relative;isolation:isolate;background:linear-gradient(120deg,#505963,#442135);border-radius:18px;overflow:hidden;padding:4%;min-height:340px;display:flex;flex-direction:column;align-items:start;justify-content:end}section img,section:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}section:after{content:'';background:linear-gradient(20deg,#080a0cee,transparent 100%);z-index:-1}h1{font-size:clamp(27px,4vw,54px);margin:8px 0;line-height:1.2}p{color:#bbb;margin:6px 0 16px}section p{color:white}nav{margin:24px 0 12px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(335px,100%),1fr));gap:28px 18px;margin:20px 0 70px}article{display:flex;flex-direction:column}article>a{background:linear-gradient(135deg,#374450,#302138);display:grid;place-items:center;aspect-ratio:16/9;padding:0;border:0;overflow:hidden;border-radius:12px;margin-bottom:12px;font:bold 26px Arial}article img{width:100%;height:100%;object-fit:cover;min-height:0}h3{margin:6px 0;font-size:19px}footer{margin-top:auto}footer>*{font-size:13px;padding:5px 11px}dialog{background:#191b1c;color:white;border:1px solid #555;border-radius:18px;width:min(94%,500px)}dialog::backdrop{background:#000a}textarea{width:100%;height:150px;border-radius:10px}input{width:180px}#tags{display:flex;gap:6px;flex-wrap:wrap}#tags button{font-size:13px;padding:4px 10px}#msg{color:#999;font-size:13px;margin-top:14px}summary{cursor:pointer;color:#aaa}details{margin-bottom:10px}pre{white-space:pre-wrap}header{position:sticky;top:0;z-index:2;background:#101112fa}@media(max-width:600px){header{padding:12px 0}header input{order:3;width:100%}section{min-height:280px}b{font-size:20px}}
+</style>
+<header><b><em>◩</em> FRAME / 影像雷达</b><input id=q placeholder="搜索作品、导演、风格"><button onclick="translateBox(getSelection().toString())">文 / A　翻译</button></header>
+<section id=hero></section><nav id=nav></nav><div id=tags></div><div id=msg></div><main id=grid></main>
+<dialog id=box><button style="float:right" onclick="box.close()">关闭</button><h3>快捷翻译</h3><textarea id=txt placeholder="粘贴外语文字，或在页面选中文字后按 Alt + T"></textarea><p>本机翻译支持兼容浏览器的英译中，首次可能下载语言包。外部翻译会将文字发送到所选网站。</p><div class=bar><button onclick="localTranslate()">本机英译中</button><button onclick="externalT(0)">百度翻译 ↗</button><button onclick="externalT(1)">Google ↗</button></div><pre id=result></pre></dialog>
+<script>
+const rows=[
+ [
+  "befores & afters",
+  "A graphic opening (in VHS)",
+  "How Backrooms’ opening sequence was made in CG, the virtual production side, and how it was given the VCR treatment.",
+  "https://beforesandafters.com/2026/12/29/a-graphic-opening-in-vhs/",
+  "2026-12-29",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/backrooms_featured.jpg",
+  "《后室》片头的录像带质感",
+  "CG、虚拟制片与模拟录像机效果如何结合。"
+ ],
+ [
+  "befores & afters",
+  "Official ‘Rings of Power’ VFX breakdown is here",
+  "Balrog, ring forging and more.",
+  "https://beforesandafters.com/2026/12/29/official-rings-of-power-vfx-breakdown-is-here/",
+  "2026-12-29",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/The-Rings-of-Power-Season-3-VFX-Reel-_-Prime-Video-0-30-screenshot.jpg",
+  "《力量之戒》官方视效拆解",
+  "从炎魔到铸戒，看看奇幻场面如何分层完成。"
+ ],
+ [
+  "Stash",
+  "Best of Stash 2026: Passion Projects!",
+  "Whether created to bolster your portfolio, explore new tools/techniques, or simply as an escape from the restraints of client work, personal projects and spec work provide a crucial outlet for motion design energy.",
+  "https://www.stashmedia.tv/best-of-stash-2026-passion-projects/",
+  "2026-12-28",
+  "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE10.jpg",
+  "Stash 年选｜个人实验作品",
+  "创作者借自主项目尝试新工具和新手法。"
+ ],
+ [
+  "befores & afters",
+  "On the run",
+  "Crop circles, car chases and the gripping train crash in Disclosure Day. An excerpt from issue #74 of befores & afters magazine.",
+  "https://beforesandafters.com/2026/12/28/on-the-run/",
+  "2026-12-28",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/154_TRN_5080_comp_DD_v0405.1045.jpeg",
+  "《揭秘日》的追逐场面",
+  "从麦田怪圈到追车与列车碰撞。"
+ ],
+ [
+  "Stash",
+  "Best of Stash 2026: Advertising!",
+  "Curating exceptional design and animation work from the flood of commercial advertising is a chore but ultimately worthwhile because hidden in all the mediocrity you will find true innovation and remarkable craft.",
+  "https://www.stashmedia.tv/best-of-stash-2026-advertising-2/",
+  "2026-12-27",
+  "",
+  "Stash 年选｜广告篇",
+  "动态设计与商业广告年度作品合集。"
+ ],
+ [
+  "befores & afters",
+  "Making that crazy Evely oner in ‘Supergirl’",
+  "A new podcast with Digital Domain.",
+  "https://beforesandafters.com/2026/12/23/making-that-crazy-evely-oner-in-supergirl/",
+  "2026-12-23",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/SGRL-TRL-054-1.jpg",
+  "《超级少女》长镜头幕后",
+  "Digital Domain 团队在播客中讲述拍摄与合成过程。"
+ ],
+ [
+  "befores & afters",
+  "Watch this VFX reel for ‘Project Hail Mary’",
+  "Behind the scenes.",
+  "https://beforesandafters.com/2026/12/23/watch-this-vfx-reel-for-project-hail-mary/",
+  "2026-12-22",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/Project-Hail-Mary-Exclusive-VFX-Behind-the-Scenes-Clip-2026-Ryan-Gosling-1-0-screenshot.jpg",
+  "《挽救计划》视效集锦",
+  "观看电影视效团队的制作展示。"
+ ],
+ [
+  "befores & afters",
+  "Looking back at the art and tech of ‘The Lord of the Rings’",
+  "Roundtable chat with key Wētā FX crew members to mark the 25th anniversary of The Lord of the Rings trilogy.",
+  "https://beforesandafters.com/2026/12/22/looking-back-at-the-art-and-tech-of-the-lord-of-the-rings/",
+  "2026-12-22",
+  "https://beforesandafters.com/wp-content/uploads/2026/12/WetaFX_roundtable.jpg",
+  "回看《指环王》的艺术与技术",
+  "回顾奇幻世界的设计和制作工艺。"
+ ],
+ [
+  "Directors Notes",
+  "Memory, Place & Belonging Ride Shotgun on a Hushed Homecoming to South Central LA in Dwayne LeBlanc’s ‘Civic’",
+  "Dwayne LeBlanc opens his Heirloom trilogy on leaving, staying & returning with a homecoming to South Central LA, shot almost entirely from inside one car.",
+  "https://directorsnotes.com/2026/12/17/dwayne-leblanc-civic/",
+  "2026-12-17",
+  "https://directorsnotes.com/wp-content/uploads/2026/12/civic_01.jpg",
+  "《Civic》回到洛杉矶南部",
+  "Dwayne LeBlanc 从一次返乡谈记忆与归属。"
+ ],
+ [
+  "Directors Notes",
+  "From Rotating Prisms to Buzz-Inspired Instruments: Cass Virdee on Creating the Warped World of ‘The Wasp’",
+  "With nine rolls of 16mm and one take per shot, Cass Virdee rehearsed her cast like a theatre troupe to tell the story of a man diagnosed as 62% wasp.",
+  "https://directorsnotes.com/2026/12/11/cass-virdee-the-wasp/",
+  "2026-12-11",
+  "https://directorsnotes.com/wp-content/uploads/2026/12/the_wasp_cass_virdee_13.jpg",
+  "《黄蜂》扭曲的感官世界",
+  "旋转棱镜、蜂鸣声与九卷16毫米胶片。"
+ ],
+ [
+  "Directors Notes",
+  "A First Car Becomes a Window Into Memory & Shifting Connections in Remi R.M. Moses’ Fixed-Frame Short ‘Hindsight’",
+  "From a single locked-off frame, Remi R.M. Moses trains his lens on a car full of fleeting moments & friendships we take for granted until they're gone.",
+  "https://directorsnotes.com/2026/12/10/remi-r-m-moses-hindsight/",
+  "2026-12-10",
+  "https://directorsnotes.com/wp-content/uploads/2026/12/hindsight__02.jpg",
+  "《后视》里的第一辆车",
+  "固定机位短片串起记忆与关系的变化。"
+ ],
+ [
+  "Directors Notes",
+  "Back to the Beat: Renaud Hallée Returns to His Music-Driven Short Film Series After Over a Decade Away With ‘PLUS’",
+  "Sixteen years after we last interviewed him, Renaud Hallée is back on DN with an animation in which a humble plus sign leads the rhythm.",
+  "https://directorsnotes.com/2026/12/08/plus-renaud-hallee/",
+  "2026-12-08",
+  "https://directorsnotes.com/wp-content/uploads/2026/11/plus_renaud_hallee_03.jpg",
+  "《PLUS》重回节拍",
+  "Renaud Hallée 时隔十多年续拍音乐驱动的短片系列。"
+ ],
+ [
+  "Directors Notes",
+  "Rachel Taparjan Confronts Absence, Adoption & Inherited Trauma in Hybrid BIFA Winning Doc ‘Something Familiar’",
+  "Rachel Taparjan on the stranger’s email that led her back to Romania, casting actresses as her mother and the porous line between fantasy and reality.",
+  "https://directorsnotes.com/2026/12/05/rachel-taparjan-something-familiar/",
+  "2026-12-05",
+  "https://directorsnotes.com/wp-content/uploads/2026/12/something_familiar_10.jpg",
+  "《似曾相识》的家庭记忆",
+  "混合形式纪录片探讨收养、缺席与代际创伤。"
+ ],
+ [
+  "Directors Notes",
+  "Wonder, Reality & Hope: Ed Sayers Gathers 40 Filmmakers to Celebrate Nature in Super 8 BIFA Doc ‘Super Nature’",
+  "Ed Sayers charts the five-year journey of his BIFA nominated debut documentary, shaped from 40 filmmakers' Super 8 footage into wonder, reality and hope.",
+  "https://directorsnotes.com/2026/11/30/super-nature-ed-sayers/",
+  "2026-11-30",
+  "https://directorsnotes.com/wp-content/uploads/2026/11/super_nature_21.jpg",
+  "《超级自然》集结40位电影人",
+  "五年间收集超8毫米影像，拼出一部自然纪录片。"
+ ]
+];
+const profiles=`张大鹏|导演|啥是佩奇|从爷爷找佩奇的故事看方言、误会与品牌露出。
+彭浩翔|导演|广告|留意日常对白里的黑色幽默。
+陈可辛|导演|三分钟 Apple|用站台倒计时推动亲情短片。
+Michel Gondry|导演|advertising|实拍机关、循环空间和手工质感。
+Spike Jonze|导演|KENZO World|舞蹈、身体表演与空间调度。
+深圳素人|国内视效||按你提供的名字检索，待确认本人主页。
+何同学|国内视效|老师好我叫何同学|科技实验与创意装置的镜头设计。
+影视飓风|国内视效||器材实验、实拍挑战与制作幕后。
+亿点点不一样|国内视效|创意短片|团队创意实验与拍摄挑战。
+特效小哥|国内视效|特效合成 幕后|主题检索，查找国内特效合成创作者。
+大谷的游戏创作小屋|国内视效|虚幻引擎|游戏引擎、场景搭建和实时视觉实验。
+小策|导演|广场往事|乡村人物、群像调度与喜剧反转。
+星球研究所|深度纪录||地图动画与地理叙事。
+BBC Earth|深度纪录|https://www.youtube.com/@bbcearth/videos|自然纪录片和野生动物摄影。
+Fern|深度纪录|https://www.youtube.com/@fern-tv/videos|三维还原与调查叙事。
+Vox|深度纪录|https://www.youtube.com/@Vox/videos|新闻解释与信息设计。
+Kurzgesagt|深度纪录|https://www.youtube.com/@kurzgesagt/videos|科学动画与统一的插画语言。
+可灵|AI 影像|最新模型 动画 短片|优先找新版本的叙事成片。
+Runway AIFF|AI 影像|https://aiff.runwayml.com/|AI 电影节入围与获奖作品。
+D&AD|广告|https://www.dandad.org/|影视广告与制作工艺奖项。
+Apple|广告|https://www.youtube.com/@Apple/videos|产品影片、实拍与品牌短片。
+BUCK|广告|https://buck.co/|混合媒介与动画广告。
+Nike|广告|品牌广告|运动叙事与匹配剪辑。
+Corridor Crew|视效|https://www.youtube.com/@CorridorCrew/videos|系列节目 VFX Artists React 拆解电影特效。
+Kevin Parry|视效|https://www.youtube.com/@kevinparry/videos|定格动画与视觉错觉。`.split('\n').map(x=>x.split('|'))
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let cards=rows.map(([n,t,d,u,date,img,title,desc])=>{
+let s=t+' '+d,tag=n=='Directors Notes'?'导演':'视效'
+if(/advertis|brand film|commercial/i.test(s))tag='广告'
+if(/documentary|BIFA doc/i.test(s))tag='深度纪录'
+if(/Kling|Runway|\bAI\b/i.test(s))tag='AI 影像'
+if(['BBC Earth','Vox','Kurzgesagt'].includes(n))tag='深度纪录'
+if(n==='Apple')tag='广告'
+return {n,t,d,u,date,img,title,desc,tag}
+})
+for(let [title,tag,l,desc] of profiles){
+let direct=l.startsWith('https')
+cards.push({n:direct?'网站 / 频道':'B站检索',title,desc,tag,profile:true,u:direct?l:'https://search.bilibili.com/all?keyword='+encodeURIComponent(title+' '+l)})
+}
+let fav=JSON.parse(localStorage.frameFav||'[]'),mode='精选',filter='',boost=JSON.parse(localStorage.frameBoost||'[]')
+function toggle(i){let u=cards[i].u;fav=fav.includes(u)?fav.filter(v=>v!=u):[...fav,u];localStorage.frameFav=JSON.stringify(fav);render()}
+function change(t){if(mode==='偏好'){boost=boost.includes(t)?boost.filter(x=>x!=t):[...boost,t];localStorage.frameBoost=JSON.stringify(boost)}else filter=filter===t?'':t;render()}
+function art(c){return c.img?'<img referrerpolicy="no-referrer" src="'+esc(c.img)+'" onerror="this.replaceWith(document.createTextNode(this.alt))" alt="'+esc(c.n)+'">':esc(c.n)}
+function link(c,label){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(c.u)+'">'+label+'</a>'}
+function followed(c){return fav.includes(c.u)||cards.some(p=>p.profile&&p.title===c.n&&fav.includes(p.u))}
+function render(){
+nav.innerHTML=['精选','作品库','创作者与渠道','我的关注','偏好'].map(t=>`<button class="${mode==t?'on':''}" onclick="mode=this.textContent;filter='';render()">${t}</button>`).join('')
+tags.innerHTML=['导演','国内视效','AI 影像','广告','深度纪录','视效'].map(t=>`<button class="${(mode==='偏好'?boost.includes(t):filter===t)?'on':''}" onclick="change(this.textContent)">${t}</button>`).join('')
+let a=cards.filter(c=>(!filter||c.tag===filter)&&(mode!='我的关注'||followed(c))&&(mode!='作品库'||!c.profile)&&(mode!='创作者与渠道'||c.profile)&&Object.values(c).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+if(mode!='作品库')a.sort((a,b)=>score(b)-score(a))
+function score(c){return 4*boost.includes(c.tag)+8*followed(c)+(c.profile?0:1)}
+if(mode==='精选')a=a.slice(0,50)
+let h=a.find(c=>c.img)
+hero.style.display=h&&mode==='精选'?'flex':'none'
+if(h)hero.innerHTML=art(h)+'<small>FRAME PICKS　/　'+h.tag+'</small><h1>'+esc(h.title)+'</h1><p>'+esc(h.desc)+'</p>'+link(h,'查看原作 ↗')
+msg.textContent=mode=='偏好'?'点击标签提高精选排序，再点取消。关注的条目优先置顶。':a.length+' 条 · '+(mode=='我的关注'?'保存在本浏览器，仅接入订阅源的频道可聚合新作':'作品日期取自来源，检索入口需手动查看')
+grid.innerHTML=a.map(c=>{let i=cards.indexOf(c);return `<article>${c.profile?'':link(c,art(c))}<small>${c.tag}　/　${esc(c.n)}　${c.date||''}</small><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${c.t?'<details><summary>英文原文</summary>'+esc(c.t+' — '+c.d)+'</details>':''}<footer>${link(c,c.profile?'前往 ↗':'原作 ↗')}<button onclick="toggle(${i})">${fav.includes(c.u)?'★ 已置顶':c.profile?'＋ 关注':'☆ 收藏'}</button><button onclick="translateBox(cards[${i}].t?cards[${i}].t+' '+cards[${i}].d:cards[${i}].title)">翻译</button></footer></article>`}).join('')
+}
+function translateBox(s){txt.value=s;result.textContent='';box.showModal()}
+function externalT(g){if(txt.value.trim())window.open((g?'https://translate.google.com/?sl=auto&tl=zh-CN&op=translate&text=':'https://fanyi.baidu.com/#en/zh/')+encodeURIComponent(txt.value),'_blank','noopener')}
+async function localTranslate(){try{result.textContent='正在准备翻译…';let tr=await Translator.create({sourceLanguage:'en',targetLanguage:'zh'});result.textContent=await tr.translate(txt.value);tr.destroy()}catch{result.textContent='本机翻译不可用，请使用外部翻译。'}}
+document.onkeydown=e=>{if(e.altKey&&e.code==='KeyT'&&!box.open){e.preventDefault();translateBox(getSelection().toString())}}
+q.oninput=render;render()
+</script></html>
