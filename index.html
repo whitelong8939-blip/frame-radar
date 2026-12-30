@@ -849,7 +849,7 @@ function render(){
  if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
  spotlight()
  heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
- msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每日 08:00 北京时间计划更新'
+ msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每 8 小时更新 · 北京时间 00:00 / 08:00 / 16:00'
  grid.innerHTML=a.slice(0,limit).map(card).join('')||'<p>'+(mode==='我的关注'&&!fav.length?'点击作品的「收藏」或频道的「关注」，就能在这里找到它们。':'没有匹配的内容，试试其他关键词或筛选条件。')+'</p>'
  more.hidden=a.length<=limit
 }

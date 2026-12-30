@@ -16,7 +16,7 @@
 
 ## 更新与发布
 
-每天北京时间 08:00 由 GitHub Actions 排队运行，每轮最多归档 50 条新链接。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、何同学、Kurzgesagt、Corridor Crew 和 Apple 的 YouTube 频道订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
+每 8 小时更新一次。每天北京时间 00:00、08:00 和 16:00 由 GitHub Actions 排队运行，实际完成时间可能稍晚。每轮最多归档 50 条新链接，按 URL 去重，符合筛选条件的历史作品继续保存在「作品库」。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、何同学、Kurzgesagt、Corridor Crew 和 Apple 的 YouTube 频道订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
 
 修改 template.html 后用 Python 3.12 运行 `python update.py build` 生成单文件网页。执行更新需先安装 curl 和 `pip install -r requirements.txt`，再运行 `python update.py`。将 index.html 提交到 main 分支即可触发 Publish。自行部署时请将 Pages 的发布方式设为 GitHub Actions。
 
