@@ -53,7 +53,7 @@ def text(raw):
 
 
 def summary(raw):
-    excerpt = re.split(r" The post |\[Watch\]|https?://|\[Read more\]", text(raw))[0].strip()
+    excerpt = re.split(r" #| Subscribe:| The post |\[Watch\]|https?://|\[Read more\]", text(raw))[0].strip()
     if len(excerpt) <= 210:
         return excerpt
     end = excerpt.rfind(". ", 40, 210)
@@ -104,9 +104,9 @@ def cover(row):
     if not row[5]:
         try:
             doc = fetch(row[3]).decode(errors="ignore")
-            match = re.search(r"""og:image["']\s+content=["'](https://[^"']+)""", doc)
+            match = re.search(r"""og:image["']\s+content=["'](https?://[^"']+)""", doc)
             if match:
-                row[5] = html.unescape(match[1])
+                row[5] = html.unescape(match[1]).replace("http://", "https://", 1)
         except subprocess.CalledProcessError:
             pass
     return row
@@ -127,13 +127,17 @@ def translate(rows):
         tok = sentencepiece.SentencePieceProcessor(model_file=str(folder / "sentencepiece.model"))
         engine = ctranslate2.Translator(str(folder / "model"), device="cpu", intra_threads=2)
         batch = [r[j] for r in rows for j in (1, 2)]
-        encoded = [tok.encode(s, out_type=str) for s in batch]
+        cleaned = [re.sub(r"\s*\|\s*(?:BBC Earth|Planet Earth III).*", "", s) for s in batch]
+        encoded = [tok.encode(s, out_type=str) for s in cleaned]
         output = engine.translate_batch(encoded, max_batch_size=10, beam_size=3,
                                         repetition_penalty=1.08, max_decoding_length=160)
         for i, row in enumerate(rows):
             for j in range(2):
                 tok_ids = output[2*i+j].hypotheses[0]
                 decoded = "".join(tok_ids).replace("▁", " ").strip()
+                if re.search(r"原始内容存档|原文存档|原始内容归档", decoded):
+                    decoded = re.sub(r"^.*?\)\.?\s*", "", decoded, count=1)
+                decoded = decoded.replace("长尾马戏团", "长尾猕猴").replace("苹果卫视", "Apple Watch")
                 row.append((decoded or row[j+1]) if row[j+1] else "")
 
 
