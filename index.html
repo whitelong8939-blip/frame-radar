@@ -28,16 +28,16 @@ nav .on:after{content:'';background:var(--lime);height:2px;position:absolute;bot
 .search{color:#a2a3a4;background:#1a1b1d;border-color:#232528}
 input{width:clamp(115px,13vw,220px);outline:none;color:white}
 input:focus-visible{outline:none}.search:focus-within{border-color:var(--lime)}
-#hero{position:relative;overflow:hidden;isolation:isolate;height:clamp(355px,32vw,485px);border-radius:18px;display:flex;justify-content:flex-end;align-items:flex-start;flex-direction:column;padding:4%;background:#232629}
+#hero{position:relative;overflow:hidden;isolation:isolate;height:clamp(290px,25vw,365px);border-radius:18px;display:flex;justify-content:flex-end;align-items:flex-start;flex-direction:column;padding:2.8% 3.4%;background:#17191b}
 #hero>span{display:none}#hero img,#hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#hero img{inset:0 0 0 auto;object-position:50% 45%;width:84%}
-#hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#141618 16%,#141618cd 30%,transparent 77%),linear-gradient(0deg,#0a0b0daa,transparent 50%)}
+#hero img{inset:0 0 0 auto;object-position:50% 48%;width:62%}
+#hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#141618 38%,#141618db 42%,#14161887 50%,transparent 67%),linear-gradient(0deg,#0a0b0d77,transparent 29%)}
 .mark{color:var(--lime);font-size:13px;font-weight:650;gap:11px;letter-spacing:1px}
 .mark:before{content:'';width:28px;height:2px;background:currentColor}
-h1{font-size:clamp(32px,3.6vw,56px);max-width:62%;letter-spacing:-.03em;line-height:1.18;margin:18px 0 13px;text-wrap:balance}
-#hero p{color:#d0d1d3;max-width:min(48%,520px);font-size:16px;line-height:1.75}
+h1{font-size:clamp(28px,2.8vw,43px);max-width:51%;letter-spacing:-.03em;line-height:1.18;margin:12px 0 9px;text-wrap:balance}
+#hero p{color:#d0d1d3;max-width:min(45%,490px);font-size:15px;line-height:1.6}
 #hero p,h1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.line{gap:12px;margin-top:25px}
+.line{gap:12px;margin-top:18px}
 .pill{background:var(--lime);color:#111;padding:11px 22px;font-weight:650;border:0}
 .pill:hover,.topics .on:hover{color:#111;background:#e3ffa5}
 .circle{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff52;border-radius:50%;background:#17181a66}
@@ -81,8 +81,8 @@ textarea{height:145px}pre:empty{display:none}
 #info a{color:var(--lime)}
 [hidden]{display:none!important}
 @media(max-width:1130px){.brand b{display:none}header{gap:22px}.bar button{padding:8px 12px}}
-@media(max-width:980px){header{padding:13px 0;flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:space-between}main{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .choice{margin:0}#hero p{max-width:70%}.search input{width:180px}}
-@media(max-width:680px){body{width:92%}.brand{font-size:21px;gap:4px}.brand svg{width:23px}header{padding:12px 0 9px;gap:6px}.bar{gap:6px}.bar button,.search{padding:7px 10px;font-size:13px}.bar svg{width:15px}.search input{width:clamp(68px,22vw,150px)}nav{gap:7px;font-size:13px;overflow:auto}nav button{line-height:36px}#hero{height:360px;padding:20px;border-radius:13px}#hero img{width:100%;height:76%;object-position:center}#hero:after{background:linear-gradient(0deg,#141618 24%,#141618bc 52%,transparent 90%)}h1{font-size:27px;margin:10px 0;max-width:100%}#hero p{font-size:14px;max-width:100%}.line{margin-top:16px;gap:8px}.pill{padding:9px 15px}.step{right:16px;bottom:20px;gap:6px}.circle{width:39px;height:39px}.step span{font-size:12px;letter-spacing:0;margin-right:0}.step .circle{width:32px;height:32px}.mark{font-size:12px}.heading{display:block;margin:23px 0 13px}h2{font-size:20px}#msg{margin-top:6px;font-size:12px}.topics{gap:7px}.topics button{padding:5px 11px;font-size:13px}main{grid-template-columns:100%;gap:28px;margin-top:17px}}
+@media(max-width:980px){header{padding:13px 0;flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:space-between}main{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .choice{margin:0}#hero p{max-width:54%}h1{max-width:55%}.search input{width:180px}}
+@media(max-width:680px){body{width:92%}.brand{font-size:21px;gap:4px}.brand svg{width:23px}header{padding:12px 0 9px;gap:6px}.bar{gap:6px}.bar button,.search{padding:7px 10px;font-size:13px}.bar svg{width:15px}.search input{width:clamp(68px,22vw,150px)}nav{gap:7px;font-size:13px;overflow:auto}nav button{line-height:36px}#hero{height:292px;padding:16px;border-radius:13px}#hero img{width:100%;height:75%;object-position:center}#hero:after{background:linear-gradient(0deg,#141618 25%,#141618bf 43%,transparent 81%)}h1{font-size:24px;margin:6px 0;max-width:100%}#hero p{font-size:14px;max-width:100%}.line{margin-top:11px;gap:8px}.pill{padding:9px 15px}.step{right:16px;bottom:17px;gap:6px}.circle{width:39px;height:39px}.step span{font-size:12px;letter-spacing:0;margin-right:0}.step .circle{width:32px;height:32px}.mark{font-size:12px}.heading{display:block;margin:23px 0 13px}h2{font-size:20px}#msg{margin-top:6px;font-size:12px}.topics{gap:7px}.topics button{padding:5px 11px;font-size:13px}main{grid-template-columns:100%;gap:28px;margin-top:17px}}
 @media(max-width:365px){.step span,.bar button svg{display:none}.topics button{padding:5px 8px}}
 #libraryTabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;border-bottom:1px solid var(--line);margin:0 0 16px;font-size:14px;color:#b2b4b9}
 #libraryTabs button{padding:5px 0 9px;border-bottom:2px solid transparent}
@@ -117,7 +117,12 @@ const rows=[
   "2026-12-29",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2026-Title-Design-STASH-MAGZINE.jpg",
   "Stash 年选｜片头设计",
-  "通过动态字体、构图与节奏为影片定调。"
+  "通过动态字体、构图与节奏为影片定调。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": ""
+  }
  ],
  [
   "Short of the Week",
@@ -127,7 +132,12 @@ const rows=[
   "2026-12-29",
   "https://media.shortverse.com/media/film/32111/1x1-eyJtaW1lX3R5cGUiOiJpbWFnZVwvanBlZyJ9-62b45c986268636d43ab390a3701628c.jpg",
   "《缪斯》：一对不寻常的搭档",
-  "加拿大国家电影局出品。Wanda Nolan 把一段出人意料的友谊拍成了喜剧感十足的纪录短片。"
+  "加拿大国家电影局出品。Wanda Nolan 把一段出人意料的友谊拍成了喜剧感十足的纪录短片。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -137,7 +147,12 @@ const rows=[
   "2026-12-29",
   "https://beforesandafters.com/wp-content/uploads/2026/12/backrooms_featured.jpg",
   "《后室》片头的录像带质感",
-  "CG、虚拟制片与模拟录像机效果如何结合。"
+  "CG、虚拟制片与模拟录像机效果如何结合。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -147,7 +162,12 @@ const rows=[
   "2026-12-29",
   "https://beforesandafters.com/wp-content/uploads/2026/12/The-Rings-of-Power-Season-3-VFX-Reel-_-Prime-Video-0-30-screenshot.jpg",
   "《力量之戒》官方视效拆解",
-  "从炎魔到铸戒，看看奇幻场面如何分层完成。"
+  "从炎魔到铸戒，看看奇幻场面如何分层完成。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "Short of the Week",
@@ -157,7 +177,12 @@ const rows=[
   "2026-12-28",
   "https://media.shortverse.com/media/film/a3019bad5850e605354792cb07786727/1x1-W10=-dde8ec1a2dddaa0db1c7d61e7d6cf5a7.jpg",
   "《人工之爱》：爱上 AI 的人",
-  "学生奥斯卡铜奖纪录短片。导演 Arjun Fischer 跟拍了爱上人工智能的 Patrick。"
+  "学生奥斯卡铜奖纪录短片。导演 Arjun Fischer 跟拍了爱上人工智能的 Patrick。",
+  {
+   "w": 2295,
+   "h": 1291,
+   "src": ""
+  }
  ],
  [
   "Stash",
@@ -167,7 +192,12 @@ const rows=[
   "2026-12-28",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE10.jpg",
   "Stash 年选｜个人实验作品",
-  "创作者借自主项目尝试新工具和新手法。"
+  "创作者借自主项目尝试新工具和新手法。",
+  {
+   "w": 1333,
+   "h": 750,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -177,7 +207,12 @@ const rows=[
   "2026-12-28",
   "https://beforesandafters.com/wp-content/uploads/2026/12/154_TRN_5080_comp_DD_v0405.1045.jpeg",
   "《揭秘日》的追逐场面",
-  "从麦田怪圈到追车与列车碰撞。"
+  "从麦田怪圈到追车与列车碰撞。",
+  {
+   "w": 1280,
+   "h": 536,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -187,7 +222,12 @@ const rows=[
   "2026-12-27",
   "https://beforesandafters.com/wp-content/uploads/2026/12/FIRE-111309_R.jpg",
   "《阿索卡》第二季片场照",
-  "Hayden Christensen、Dave Filoni 与 Rosario Dawson 在拍摄现场。"
+  "Hayden Christensen、Dave Filoni 与 Rosario Dawson 在拍摄现场。",
+  {
+   "w": 1280,
+   "h": 854,
+   "src": ""
+  }
  ],
  [
   "Short of the Week",
@@ -197,7 +237,12 @@ const rows=[
   "2026-12-27",
   "https://www.shortoftheweek.com/wp-content/uploads/2026/05/Steak-Dinner-Short-Film-04.jpeg",
   "Short of the Week 年度短片",
-  "选片团队挑出蜗牛木偶、成长故事和一部只拍眼球倒影的短片。"
+  "选片团队挑出蜗牛木偶、成长故事和一部只拍眼球倒影的短片。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": ""
+  }
  ],
  [
   "Stash",
@@ -207,7 +252,12 @@ const rows=[
   "2026-12-27",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE7.jpg",
   "Stash 年选｜广告篇",
-  "动态设计与商业广告年度作品合集。"
+  "动态设计与商业广告年度作品合集。",
+  {
+   "w": 1333,
+   "h": 750,
+   "src": ""
+  }
  ],
  [
   "BBC Earth",
@@ -227,7 +277,12 @@ const rows=[
   "2026-12-25",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE8.jpg",
   "Stash 年选｜产品影片",
-  "用产品的形态、细节与运动组织画面。"
+  "用产品的形态、细节与运动组织画面。",
+  {
+   "w": 1333,
+   "h": 750,
+   "src": ""
+  }
  ],
  [
   "BBC Earth",
@@ -267,7 +322,12 @@ const rows=[
   "2026-12-24",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE6.jpg",
   "Stash 年选｜创意短片",
-  "一组个人项目，创作者在商业项目之外尝试新的表达。"
+  "一组个人项目，创作者在商业项目之外尝试新的表达。",
+  {
+   "w": 1333,
+   "h": 750,
+   "src": ""
+  }
  ],
  [
   "Short of the Week",
@@ -277,7 +337,12 @@ const rows=[
   "2026-12-24",
   "https://media.shortverse.com/media/film/20464/1x1-W10=-16f34e5099b6db0bc03afe2c97391830.png",
   "《我的美好生活》",
-  "一部从年末疲惫感切入的短片。"
+  "一部从年末疲惫感切入的短片。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": ""
+  }
  ],
  [
   "Short of the Week",
@@ -287,7 +352,12 @@ const rows=[
   "2026-12-24",
   "https://media.shortverse.com/media/film/29361/1x1-W10=-1563aa95d538197093f0096e3b77ac85.jpg",
   "《黑豹帕特》",
-  "母亲、教师与职业橄榄球员，Patricia Palinkas 的三重身份。"
+  "母亲、教师与职业橄榄球员，Patricia Palinkas 的三重身份。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "Stash",
@@ -297,7 +367,12 @@ const rows=[
   "2026-12-23",
   "https://www.stashmedia.tv/wp-content/uploads/Best-of-Stash-2025-SHORT-FILMS-_-STASH-MAGZINE5.jpg",
   "Stash 年选｜品牌影片",
-  "为网络、社交媒体和户外屏幕创作的品牌影像。"
+  "为网络、社交媒体和户外屏幕创作的品牌影像。",
+  {
+   "w": 1333,
+   "h": 750,
+   "src": ""
+  }
  ],
  [
   "Motionographer",
@@ -307,7 +382,12 @@ const rows=[
   "2026-12-23",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/alireza-moradpour-nourison-holiday-mess-house.jpg?fit=700%2C394&quality=89&ssl=1",
   "圣诞老人弄脏了地毯",
-  "一支为 Nourison 拍的节日广告。圣诞老人必须在被发现之前，把雪地里带进来的污渍清理干净。"
+  "一支为 Nourison 拍的节日广告。圣诞老人必须在被发现之前，把雪地里带进来的污渍清理干净。",
+  {
+   "w": 1600,
+   "h": 900,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/alireza-moradpour-nourison-holiday-mess-house.jpg"
+  }
  ],
  [
   "Motionographer",
@@ -317,7 +397,12 @@ const rows=[
   "2026-12-22",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/Motionographer-Playhead-600.gif?fit=600%2C338&ssl=1",
   "一台回看动态设计的时光机",
-  "Motionographer 整理了二十年的动态设计作品和历届 Motion Awards 获奖项目。"
+  "Motionographer 整理了二十年的动态设计作品和历届 Motion Awards 获奖项目。",
+  {
+   "w": 600,
+   "h": 338,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/Motionographer-Playhead-600.gif"
+  }
  ],
  [
   "befores & afters",
@@ -327,7 +412,12 @@ const rows=[
   "2026-12-22",
   "https://beforesandafters.com/wp-content/uploads/2026/12/Project-Hail-Mary-Exclusive-VFX-Behind-the-Scenes-Clip-2026-Ryan-Gosling-1-0-screenshot.jpg",
   "《挽救计划》视效集锦",
-  "观看电影视效团队的制作展示。"
+  "观看电影视效团队的制作展示。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -337,7 +427,12 @@ const rows=[
   "2026-12-21",
   "https://beforesandafters.com/wp-content/uploads/2026/12/IPlayRocky_featured.jpg",
   "如何把旧版《洛奇》嵌进新片",
-  "Phosphene 分享将 1976 年原片镜头合成进《I Play Rocky》的过程。"
+  "Phosphene 分享将 1976 年原片镜头合成进《I Play Rocky》的过程。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "befores & afters",
@@ -347,7 +442,12 @@ const rows=[
   "2026-12-20",
   "https://beforesandafters.com/wp-content/uploads/2026/12/BTS_-Bringing-Gollum-To-Life-_-The-Lord-of-the-Rings_-The-Two-Towers-22-8-screenshot.jpg",
   "《指环王》周年特辑｜咕噜",
-  "一支关于咕噜制作过程的官方幕后短片。"
+  "一支关于咕噜制作过程的官方幕后短片。",
+  {
+   "w": 1280,
+   "h": 720,
+   "src": ""
+  }
  ],
  [
   "BBC Earth",
@@ -417,7 +517,12 @@ const rows=[
   "2026-12-17",
   "https://media.shortverse.com/media/film/22231/1x1-eyJtaW1lX3R5cGUiOm51bGx9-943ca3d91e2699696395131ed66c7b61.jpg",
   "《逃往森林》",
-  "Agnès Patron 带着动画短片《Une Fugue》回到 Short of the Week。"
+  "Agnès Patron 带着动画短片《Une Fugue》回到 Short of the Week。",
+  {
+   "w": 1400,
+   "h": 600,
+   "src": ""
+  }
  ],
  [
   "Apple",
@@ -437,7 +542,12 @@ const rows=[
   "2026-12-17",
   "https://directorsnotes.com/wp-content/uploads/2026/12/civic_01.jpg",
   "《Civic》回到洛杉矶南部",
-  "Dwayne LeBlanc 从一次返乡谈记忆与归属。"
+  "Dwayne LeBlanc 从一次返乡谈记忆与归属。",
+  {
+   "w": 2000,
+   "h": 1500,
+   "src": ""
+  }
  ],
  [
   "何同学",
@@ -457,7 +567,12 @@ const rows=[
   "2026-12-16",
   "https://media.shortverse.com/media/film/29434/1x1-W10=-f32e15622f6509e2114bfc3c265ca4a7.jpg",
   "《Buckskin》",
-  "导演将镜头转向祖辈，记录两代人之间的联系。"
+  "导演将镜头转向祖辈，记录两代人之间的联系。",
+  {
+   "w": 1440,
+   "h": 1080,
+   "src": ""
+  }
  ],
  [
   "Motionographer",
@@ -467,7 +582,12 @@ const rows=[
   "2026-12-16",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/volvox-labs-astral-twin-offf-barcelona-2026.webp?fit=700%2C525&quality=80&ssl=1",
   "屏幕记住了什么？",
-  "在巴塞罗那 OFFF 设计节上，Volvox Labs 讨论观看屏幕的另一种角度。"
+  "在巴塞罗那 OFFF 设计节上，Volvox Labs 讨论观看屏幕的另一种角度。",
+  {
+   "w": 2048,
+   "h": 1536,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/volvox-labs-astral-twin-offf-barcelona-2026.webp"
+  }
  ],
  [
   "Motionographer",
@@ -477,7 +597,12 @@ const rows=[
   "2026-12-16",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/keny-chan-time-01-scaled.jpg?fit=700%2C369&quality=89&ssl=1",
   "Keny Chan 的《时间》",
-  "Motionographer 收录的动态设计作品《Time》。"
+  "Motionographer 收录的动态设计作品《Time》。",
+  {
+   "w": 2560,
+   "h": 1350,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/keny-chan-time-01-scaled.jpg"
+  }
  ],
  [
   "BBC Earth",
@@ -497,7 +622,12 @@ const rows=[
   "2026-12-15",
   "https://directorsnotes.com/wp-content/uploads/2026/12/mirrors_shatter_in_your_eyes_05.jpg",
   "《你眼中破碎的镜子》",
-  "导演 Gabriel Andreolli 将共同编剧的亲身经历搬上银幕，记忆逐渐渗入当下。"
+  "导演 Gabriel Andreolli 将共同编剧的亲身经历搬上银幕，记忆逐渐渗入当下。",
+  {
+   "w": 2000,
+   "h": 1125,
+   "src": ""
+  }
  ],
  [
   "Kurzgesagt",
@@ -517,7 +647,12 @@ const rows=[
   "2026-12-14",
   "https://media.shortverse.com/media/film/26412/1x1-W10=-8bcff8de6120c8aa2999460fdc7a1ec7.png",
   "《心》",
-  "Julia 在照看孩子时隐瞒了一件事。面对雇主一家，她越来越难守住秘密。"
+  "Julia 在照看孩子时隐瞒了一件事。面对雇主一家，她越来越难守住秘密。",
+  {
+   "w": 1920,
+   "h": 802,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -527,7 +662,12 @@ const rows=[
   "2026-12-11",
   "https://directorsnotes.com/wp-content/uploads/2026/12/the_wasp_cass_virdee_13.jpg",
   "《黄蜂》扭曲的感官世界",
-  "旋转棱镜、蜂鸣声与九卷16毫米胶片。"
+  "旋转棱镜、蜂鸣声与九卷16毫米胶片。",
+  {
+   "w": 2000,
+   "h": 847,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -537,7 +677,12 @@ const rows=[
   "2026-12-10",
   "https://directorsnotes.com/wp-content/uploads/2026/12/hindsight__02.jpg",
   "《后视》里的第一辆车",
-  "固定机位短片串起记忆与关系的变化。"
+  "固定机位短片串起记忆与关系的变化。",
+  {
+   "w": 2048,
+   "h": 1080,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -547,7 +692,12 @@ const rows=[
   "2026-12-09",
   "https://directorsnotes.com/wp-content/uploads/2026/12/dead_souls_04.jpg",
   "《死魂灵》变成意大利式西部片",
-  "Alex Cox 与老搭档重聚沙漠，把果戈里的讽刺故事改编成西部片。"
+  "Alex Cox 与老搭档重聚沙漠，把果戈里的讽刺故事改编成西部片。",
+  {
+   "w": 2000,
+   "h": 1107,
+   "src": ""
+  }
  ],
  [
   "Motionographer",
@@ -557,7 +707,12 @@ const rows=[
   "2026-12-09",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/nexus-studios-arsenal-state-of-mind-1.jpg?fit=700%2C394&quality=89&ssl=1",
   "画出阿森纳的北伦敦",
-  "Nexus Studios 和导演 Fx Goby 手绘北伦敦，为阿森纳制作首支动画球衣广告。"
+  "Nexus Studios 和导演 Fx Goby 手绘北伦敦，为阿森纳制作首支动画球衣广告。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/nexus-studios-arsenal-state-of-mind-1.jpg"
+  }
  ],
  [
   "Motionographer",
@@ -567,7 +722,12 @@ const rows=[
   "2026-12-09",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2010/12/TrimNikeAirMaxDn8-ezgif.com-optimize.gif?fit=600%2C337&ssl=1",
   "Zelig Sound 的起点",
-  "Matthew Wilcock 从一次连夜赶出的英国电影学院奖提案，讲到声音工作室的诞生。"
+  "Matthew Wilcock 从一次连夜赶出的英国电影学院奖提案，讲到声音工作室的诞生。",
+  {
+   "w": 600,
+   "h": 337,
+   "src": "https://motionographer.com/wp-content/uploads/2010/12/TrimNikeAirMaxDn8-ezgif.com-optimize.gif"
+  }
  ],
  [
   "Motionographer",
@@ -577,7 +737,12 @@ const rows=[
   "2026-12-08",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/sebastian-marek-bubblegum-plant-2.png?fit=700%2C394&quality=80&ssl=1",
   "一朵想逃走的泡泡糖花",
-  "Sebastian Marek 用 Houdini 制作的超现实短片。一朵花切断根系，试图挣脱自己的天性。"
+  "Sebastian Marek 用 Houdini 制作的超现实短片。一朵花切断根系，试图挣脱自己的天性。",
+  {
+   "w": 1920,
+   "h": 1080,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/sebastian-marek-bubblegum-plant-2.png"
+  }
  ],
  [
   "Directors Notes",
@@ -587,7 +752,12 @@ const rows=[
   "2026-12-08",
   "https://directorsnotes.com/wp-content/uploads/2026/11/plus_renaud_hallee_03.jpg",
   "《PLUS》重回节拍",
-  "Renaud Hallée 时隔十多年续拍音乐驱动的短片系列。"
+  "Renaud Hallée 时隔十多年续拍音乐驱动的短片系列。",
+  {
+   "w": 2000,
+   "h": 1125,
+   "src": ""
+  }
  ],
  [
   "Motionographer",
@@ -597,7 +767,12 @@ const rows=[
   "2026-12-07",
   "https://i0.wp.com/motionographer.com/wp-content/uploads/2026/12/prand-love-in-the-air-1-scaled.png?fit=700%2C421&quality=80&ssl=1",
   "玩具蜘蛛的空中告白",
-  "PRAND 的情人节短片。一只打扮考究的蜘蛛捧着花，紧张得飞了起来。"
+  "PRAND 的情人节短片。一只打扮考究的蜘蛛捧着花，紧张得飞了起来。",
+  {
+   "w": 2560,
+   "h": 1541,
+   "src": "https://motionographer.com/wp-content/uploads/2026/12/prand-love-in-the-air-1-scaled.png"
+  }
  ],
  [
   "Kurzgesagt",
@@ -617,7 +792,12 @@ const rows=[
   "2026-12-07",
   "https://directorsnotes.com/wp-content/uploads/2026/11/mimic_05.jpg",
   "替逝者说话的职业模仿者",
-  "Christopher Bonwell 的民俗剧情短片，讲述一名受雇扮演他人已故亲友的女性。"
+  "Christopher Bonwell 的民俗剧情短片，讲述一名受雇扮演他人已故亲友的女性。",
+  {
+   "w": 2000,
+   "h": 999,
+   "src": ""
+  }
  ],
  [
   "Kurzgesagt",
@@ -637,7 +817,12 @@ const rows=[
   "2026-12-05",
   "https://directorsnotes.com/wp-content/uploads/2026/12/something_familiar_10.jpg",
   "《似曾相识》的家庭记忆",
-  "混合形式纪录片探讨收养、缺席与代际创伤。"
+  "混合形式纪录片探讨收养、缺席与代际创伤。",
+  {
+   "w": 2000,
+   "h": 1125,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -647,7 +832,12 @@ const rows=[
   "2026-12-04",
   "https://directorsnotes.com/wp-content/uploads/2026/09/outside_the_street_smells_different_short_film_05.jpg",
   "《街上的气味变了》",
-  "Chelsea Slayter 将亲历的一次街头袭击改编成关于母亲、恐惧与城市的短片。"
+  "Chelsea Slayter 将亲历的一次街头袭击改编成关于母亲、恐惧与城市的短片。",
+  {
+   "w": 2000,
+   "h": 1059,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -657,7 +847,12 @@ const rows=[
   "2026-12-04",
   "https://directorsnotes.com/wp-content/uploads/2026/12/the_man_that_i_wave_at_13.jpg",
   "《那个我招手的人》",
-  "Ben S. Hyland 从日常礼貌出发，把喜剧引向存在主义恐怖。"
+  "Ben S. Hyland 从日常礼貌出发，把喜剧引向存在主义恐怖。",
+  {
+   "w": 2000,
+   "h": 1386,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -667,7 +862,12 @@ const rows=[
   "2026-12-03",
   "https://directorsnotes.com/wp-content/uploads/2026/12/extra_geography_20.jpg",
   "《额外的地理课》",
-  "Molly Manners 以夏日、友谊和初恋讲述少女时代的苦涩与甜蜜。"
+  "Molly Manners 以夏日、友谊和初恋讲述少女时代的苦涩与甜蜜。",
+  {
+   "w": 2000,
+   "h": 1197,
+   "src": ""
+  }
  ],
  [
   "Directors Notes",
@@ -677,7 +877,12 @@ const rows=[
   "2026-12-01",
   "https://directorsnotes.com/wp-content/uploads/2026/10/to_all_the_girls_i_never_banged_i_m_sorry_08.jpg",
   "Harry Plowden 的黑色喜剧短片",
-  "用插科打诨、黑色电影构图和拼贴，表现年轻男性没说出口的话。"
+  "用插科打诨、黑色电影构图和拼贴，表现年轻男性没说出口的话。",
+  {
+   "w": 2000,
+   "h": 1125,
+   "src": ""
+  }
  ],
  [
   "Kurzgesagt",
@@ -697,7 +902,12 @@ const rows=[
   "2026-11-30",
   "https://directorsnotes.com/wp-content/uploads/2026/11/super_nature_21.jpg",
   "《超级自然》集结40位电影人",
-  "五年间收集超8毫米影像，拼出一部自然纪录片。"
+  "五年间收集超8毫米影像，拼出一部自然纪录片。",
+  {
+   "w": 2000,
+   "h": 1419,
+   "src": ""
+  }
  ]
 ];
 const profiles=`张大鹏|导演|https://www.youtube.com/watch?v=7zOUJGYzHQY|从爷爷找佩奇的故事看方言、误会与品牌露出。
@@ -752,7 +962,7 @@ const methods={
  '可灵':/可灵|Kling/i
 }
 const sourceNames=new Set(['Directors Notes','Stash','Motionographer','fxguide','Short of the Week','befores & afters','Apple','何同学','Kurzgesagt','BBC Earth','Corridor Crew'])
-const cards=rows.map(([n,t,d,u,date,img,title,desc])=>{
+const cards=rows.map(([n,t,d,u,date,img,title,desc,cover])=>{
  const s=[n,t,d,title,desc].join(' ')
  const tags=[]
  if(n==='何同学'||n==='影视飓风')tags.push('国内视效')
@@ -761,7 +971,7 @@ const cards=rows.map(([n,t,d,u,date,img,title,desc])=>{
  if(/documentary|BIFA doc|纪录片|纪录短片|BBC Earth|Kurzgesagt/i.test(s))tags.unshift('深度纪录')
  if(methods['品牌短片'].test(s)||/Nourison|阿森纳|Nexus Studios/i.test(s))tags.push('广告')
  if(!tags.length||/VFX|动画|视效|Motionographer|fxguide|特效|\bCGI?\b/i.test(s))tags.push('视效')
- return {n,t,d,u,date,img,title,desc,tags}
+ return {n,t,d,u,date,img,title,desc,tags,cover}
 })
 const ytFind=term=>'https://www.youtube.com/results?search_query='+encodeURIComponent(term.trim())
 const fallback={'张大鹏':'张大鹏 啥是佩奇 What is Peppa','贾樟柯':'贾樟柯 Apple 一个桶 The Bucket','王子逸':'王子逸 Apple 阿年 Nian','何同学':'HTX Studio 何同学','影视飓风':'影视飓风 MediaStorm','Nike':'Nike brand films commercials'}
@@ -849,7 +1059,20 @@ function tagButtons(list,style){
  }).join('')
 }
 function art(c,hi=false){
- return '<span>'+esc(c.n)+'</span>'+(c.img?'<img referrerpolicy="no-referrer" '+(hi?'fetchpriority="high"':'loading="lazy"')+' src="'+esc(c.img)+'" onerror="this.remove()" alt="">':'')
+ if(hi){
+  const url=c.cover.src||c.img
+  return '<img referrerpolicy="no-referrer" fetchpriority="high" src="'+esc(url)+'" onerror="skipImage(this)" onload="if(this.naturalWidth<1200||this.naturalHeight<600)skipImage(this)" alt="">'
+ }
+ return '<span>'+esc(c.n)+'</span>'+(c.img?'<img referrerpolicy="no-referrer" loading="lazy" src="'+esc(c.img)+'" onerror="this.remove()" alt="">':'')
+}
+const failedCovers=new Set()
+let standby=[]
+function skipImage(img){
+ if(!hero.contains(img)||!picks.length)return
+ failedCovers.add(picks[slide].u)
+ if(standby.length)picks[slide]=standby.shift()
+ else picks.splice(slide,1)
+ spotlight()
 }
 function link(c,label,cls=''){return '<a class="'+cls+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.title)+'" href="'+esc(c.u)+'">'+label+'</a>'}
 function favorite(c,small=false){
@@ -919,14 +1142,16 @@ function render(){
  }
  if(mode==='精选')a=a.slice(0,50)
  const top=mode==='精选'&&!filter&&!styleFilter&&!q.value.trim()
- const images=a.filter(c=>c.img&&!saved.has(c.u)&&(c.match||followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
+ const images=a.filter(c=>c.img&&c.cover?.w>=1200&&c.cover.h>=600&&!failedCovers.has(c.u)&&!saved.has(c.u)&&(c.match||followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
  const lead=images.filter(c=>/vfx breakdown|motion design|3D ribbon|arsenal state|VHS|campaign|Houdini|holiday mess|visual effects|short film/i.test(c.t)&&Date.parse(rows[0][4])-Date.parse(c.date)<10*86400000)
- lead.sort((a,b)=>Number(/vfx breakdown/i.test(b.t))-Number(/vfx breakdown/i.test(a.t)))
- picks=top?[...new Set([...((boost.length||fav.length)?images:lead),...images])].slice(0,5):[]
+ lead.sort((a,b)=>Number(b.cover.w>=1550)-Number(a.cover.w>=1550)||Number(/vfx breakdown/i.test(b.t))-Number(/vfx breakdown/i.test(a.t)))
+ const candidates=top?[...new Set([...((boost.length||fav.length)?images:lead),...images])]:[]
+ picks=candidates.slice(0,5)
+ standby=candidates.slice(5,10)
  if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
  spotlight()
  heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
- msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每 8 小时更新 · 北京时间 00:00 / 08:00 / 16:00'
+ msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+' · 北京时间 00、08、16 点更新'
  if(mine&&tab==='关注频道')msg.textContent='关注过的创作者和渠道。已接入订阅源的作品会出现在「全部动态」。'
  if(mine&&tab==='相似推荐')msg.textContent='根据已收藏作品的风格、主题和频道，优先推荐近期作品。'
  if(mine&&tab==='我的收藏')msg.textContent='最近收藏的作品排在前面。取消收藏会同步调整推荐。'

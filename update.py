@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from selection import keep
+from covers import measure
 import re
 import subprocess
 import sys
@@ -71,7 +72,7 @@ def items(name):
         raw = re.sub(rb'&(?!amp;|lt;|gt;|#|quot;|apos;)', b'&amp;', raw)
     feed = ET.fromstring(raw)
     if name in CHANNELS:
-        for entry in feed.findall("{*}entry")[:5]:
+        for entry in feed.findall("{*}entry")[:10]:
             vid = entry.findtext("{*}videoId", "")
             if not re.fullmatch(r"[\w-]{11}", vid):
                 continue
@@ -163,12 +164,16 @@ def update(old):
         translate(new)
     new = [r for r in new if keep(r)]
     print(f"New: {len(new)}. Archive: {len(old)+len(new)}")
-    return sorted(new + old, key=lambda r: r[4], reverse=True)
+    archive = sorted(new + old, key=lambda r: r[4], reverse=True)
+    with cf.ThreadPoolExecutor(4) as pool:
+        archive = list(pool.map(measure, archive))
+    print(f"HD covers: {sum(len(r)>8 and r[8]['w']>=1200 and r[8]['h']>=600 for r in archive)}")
+    return archive
 
 
 def build(rows):
     rows = [r for r in rows if keep(r)]
-    if not rows or not all(len(r) == 8 and r[3].startswith("https://")
+    if not rows or not all(len(r) in (8, 9) and r[3].startswith("https://")
                            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[4]) for r in rows):
         raise ValueError("Invalid or empty collection")
     data = json.dumps(rows, ensure_ascii=False, indent=1)
