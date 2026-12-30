@@ -10,6 +10,7 @@ import macro
 from selection import keep
 from covers import measure
 import re
+import os
 import subprocess
 import sys
 import tempfile
@@ -95,14 +96,65 @@ def feed_bytes(name):
     try:
         return fetch(SOURCES[name])
     except subprocess.CalledProcessError as exc:
-        if name not in CHANNELS or failure_code(exc) not in ("HTTP 404", "HTTP 500", "HTTP 502", "HTTP 503"):
+        if name not in CHANNELS or failure_code(exc) != "HTTP 404":
             raise
         # An uploads playlist is another public Atom feed for this channel.
         return fetch("https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + CHANNELS[name][2:])
 
 
-def items(name):
-    raw = feed_bytes(name)
+def page_json(doc, field):
+    match = re.search(r"\b" + field + r"\s*=\s*(?=\{)", doc)
+    if not match:
+        return {}
+    return json.JSONDecoder().raw_decode(doc, match.end())[0]
+
+
+def public_videos(name, known):
+    """Use public video metadata only when the Atom service is unavailable."""
+    channel = CHANNELS[name]
+    doc = fetch(f"https://www.youtube.com/channel/{channel}/videos").decode(errors="replace")
+    page = page_json(doc, "ytInitialData")
+    tabs = page.get("contents", {}).get("twoColumnBrowseResultsRenderer", {}).get("tabs", [])
+    listed = []
+    for tab in tabs:
+        listing = tab.get("tabRenderer", {}).get("content", {}).get("richGridRenderer", {})
+        for item in listing.get("contents", []):
+            video = item.get("richItemRenderer", {}).get("content", {})
+            lockup = video.get("lockupViewModel", {})
+            vid = (video.get("videoRenderer", {}).get("videoId") or
+                   (lockup.get("contentId") if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" else ""))
+            if vid and re.fullmatch(r"[\w-]{11}", vid):
+                listed.append(vid)
+    if not listed:
+        raise ValueError("No public videos found")
+    for vid in list(dict.fromkeys(listed))[:5]:
+        url = "https://www.youtube.com/watch?v=" + vid
+        if url in known:
+            continue
+        doc = fetch(url).decode(errors="replace")
+        page = page_json(doc, "ytInitialPlayerResponse")
+        info = page.get("videoDetails", {})
+        metadata = page.get("microformat", {}).get("playerMicroformatRenderer", {})
+        date = metadata.get("publishDate") or metadata.get("uploadDate")
+        if (not date or info.get("channelId") != channel or info.get("videoId") != vid
+                or not info.get("title") or info.get("isUpcoming") or info.get("isLiveContent")):
+            continue
+        published = datetime.fromisoformat(date)
+        if published.tzinfo:
+            published = published.astimezone(CST)
+        yield [name, text(info["title"]), video_summary(name, info.get("shortDescription")),
+               url, published.date().isoformat(), f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"]
+
+
+def items(name, known=frozenset()):
+    try:
+        raw = feed_bytes(name)
+    except subprocess.CalledProcessError as exc:
+        if name not in macro.CHANNELS or failure_code(exc) not in (
+                "HTTP 404", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504"):
+            raise
+        yield from public_videos(name, known)
+        return
     if name == "Motionographer":
         # Unescaped query string separators in media:content URLs.
         raw = re.sub(rb'&(?!amp;|lt;|gt;|#|quot;|apos;)', b'&amp;', raw)
@@ -139,14 +191,15 @@ def items(name):
         yield [name, title, summary(entry.findtext("description")), url, date.date().isoformat(), img]
 
 
-def source(name):
+def source(name, known=frozenset()):
     try:
-        rows = list(items(name))
+        rows = list(items(name, known))
         print(name, len(rows), flush=True)
-        return rows
+        return rows, ""
     except Exception as exc:
-        print(f"::notice title=Source unavailable::{name} · {failure_code(exc)}", flush=True)
-        return []
+        code = failure_code(exc)
+        print(name, code, file=sys.stderr)
+        return [], code
 
 
 def cover(row):
@@ -197,10 +250,12 @@ def update(old):
     videos = {(r[0], r[1].casefold(), r[4]) for r in old if r[0] in CHANNELS}
     new = []
     with cf.ThreadPoolExecutor(4) as pool:
-        batches = list(pool.map(source, SOURCES))
-        report = ", ".join(f"{name} {sum(keep(r) for r in batch)}/{len(batch)}"
-                           for name, batch in zip(SOURCES, batches) if name in CHANNELS)
-        print(f"::notice title=YouTube videos before deduplication::Kept/received: {report}", flush=True)
+        results = list(pool.map(lambda name: source(name, known), SOURCES))
+        batches = [batch for batch, error in results]
+        report = ", ".join(f"{name} " + (error or f"{sum(keep(r) for r in batch)}/{len(batch)}")
+                           for name, (batch, error) in zip(SOURCES, results))
+        if os.getenv("GITHUB_ACTIONS"):
+            print(f"::notice title=Sources::Kept/received before deduplication: {report}", flush=True)
         if not any(batches):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):

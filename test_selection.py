@@ -1,3 +1,5 @@
+import json
+import subprocess
 import unittest
 from unittest.mock import patch
 import macro
@@ -92,6 +94,27 @@ class Selection(unittest.TestCase):
             with patch("update.fetch", return_value=xml.replace(channel, "wrong")):
                 with self.assertRaises(ValueError):
                     list(update.items(name))
+
+    def test_public_metadata_when_atom_is_unavailable(self):
+        name = "Atlas Pro"
+        vid = "Ac_d1234567"
+        grid = {"contents": [{"richItemRenderer": {"content": {"videoRenderer": {"videoId": vid}}}}]}
+        tabs = [{"tabRenderer": {"content": {"richGridRenderer": grid}}}]
+        page = {"contents": {"twoColumnBrowseResultsRenderer": {"tabs": tabs}}}
+        metadata = {"videoDetails": {"videoId": vid, "title": "Rivers",
+                                     "channelId": update.CHANNELS[name]},
+                    "microformat": {"playerMicroformatRenderer": {"publishDate": "2026-12-12"}}}
+        unavailable = subprocess.CalledProcessError(22, "curl", stderr=b"returned error: 503")
+        listing = b"var ytInitialData = " + json.dumps(page).encode() + b";"
+        doc = b"var ytInitialPlayerResponse = " + json.dumps(metadata).encode() + b";"
+        with patch("update.fetch", side_effect=[unavailable, listing, doc]):
+            row, = update.items(name)
+            self.assertEqual(row[3:5], ["https://www.youtube.com/watch?v=" + vid, "2026-12-12"])
+        with patch("update.fetch", side_effect=[unavailable, listing]):
+            self.assertEqual(list(update.items(name, {row[3]})), [])
+        denied = subprocess.CalledProcessError(22, "curl", stderr=b"returned error: 403")
+        with patch("update.fetch", side_effect=[denied]):
+            self.assertRaises(subprocess.CalledProcessError, list, update.items(name))
 
 
 if __name__ == "__main__":
