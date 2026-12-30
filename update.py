@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+import macro
 from selection import keep
 from covers import measure
 import re
@@ -31,6 +32,7 @@ CHANNELS = {
     "Kurzgesagt": "UCsXVk37bltHxD1rDPwtNM8Q",
     "Corridor Crew": "UCSpFnDQr88xCZ80N-X7t0nQ",
     "Apple": "UCE_M8A5yxnLfW0KghEeajjw",
+    **{name: channel[0] for name, channel in macro.CHANNELS.items()},
 }
 SOURCES = {**FEEDS, **{k: "https://www.youtube.com/feeds/videos.xml?channel_id=" + v
                        for k, v in CHANNELS.items()}}
@@ -67,6 +69,21 @@ def summary(raw):
     return excerpt[:end+1] if end > 0 else excerpt[:205].rsplit(" ", 1)[0] + "…"
 
 
+def video_summary(name, raw):
+    if name not in macro.CHANNELS:
+        return summary(raw)
+    # Descriptions often start with a paid promotion or an external URL.
+    for part in (raw or "").splitlines():
+        line = summary(part)
+        if len(line) >= 30 and not re.search(
+                r"^(?:go to|visit |watch (?:my|the|this)|check out|get |find out more|"
+                r"sign up|save |join |follow |subscribe|support |head to|use (?:my|code))|"
+                r"\b(?:sponsor\w*|patreon|nebula\.tv|merch|discount|free trial|promo code)\b",
+                line, re.I):
+            return line
+    return ""
+
+
 def items(name):
     raw = fetch(SOURCES[name])
     if name == "Motionographer":
@@ -74,13 +91,20 @@ def items(name):
         raw = re.sub(rb'&(?!amp;|lt;|gt;|#|quot;|apos;)', b'&amp;', raw)
     feed = ET.fromstring(raw)
     if name in CHANNELS:
+        if name in macro.CHANNELS:
+            channel_id = feed.findtext("{*}channelId", "")
+            if channel_id not in (CHANNELS[name], CHANNELS[name][2:]):
+                raise ValueError("Unexpected channel ID")
         for entry in feed.findall("{*}entry")[:10]:
             vid = entry.findtext("{*}videoId", "")
             if not re.fullmatch(r"[\w-]{11}", vid):
                 continue
+            if name in macro.CHANNELS and any("/shorts/" in link.get("href", "")
+                                               for link in entry.findall("{*}link")):
+                continue
             date = datetime.fromisoformat(entry.findtext("{*}published")).astimezone(CST)
             yield [name, text(entry.findtext("{*}title")),
-                   summary(entry.findtext(".//{*}description")),
+                   video_summary(name, entry.findtext(".//{*}description")),
                    "https://www.youtube.com/watch?v=" + vid, date.date().isoformat(),
                    f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"]
         return
@@ -171,6 +195,9 @@ def update(old):
     if new:
         translate(new)
     new = [r for r in new if keep(r)]
+    for row in new:
+        if row[0] in macro.CHANNELS and not row[7]:
+            row[7] = row[0] + " · " + " / ".join(macro.CHANNELS[row[0]][2][:2])
     print(f"New: {len(new)}. Archive: {len(old)+len(new)}")
     archive = sorted(new + old, key=lambda r: r[4], reverse=True)
     with cf.ThreadPoolExecutor(4) as pool:
@@ -191,7 +218,10 @@ def build(rows):
         raise ValueError("Invalid or empty collection")
     data = json.dumps(rows, ensure_ascii=False, indent=1)
     template = Path("template.html").read_text()
-    page = template.replace("DATA_HERE", data.replace("<", r"\u003c"))
+    channels = json.dumps(macro.CHANNELS, ensure_ascii=False)
+    page = template.replace("MACRO_HERE", channels.replace("<", r"\u003c"))
+    page = page.replace("SOURCES_HERE", json.dumps(list(SOURCES), ensure_ascii=False))
+    page = page.replace("DATA_HERE", data.replace("<", r"\u003c"))
     DATA.write_text(data)
     Path("index.html").write_text(page)
 

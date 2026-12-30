@@ -1,6 +1,7 @@
 """Editorial rules applied both to incoming items and the published archive."""
 import re
 from urllib.parse import urlparse
+import macro
 
 POLITICS = re.compile(
     r"\b(?:geo[- ]?politic\w*|politic\w*|elections?|electoral|elected|voters?|referendums?|"
@@ -9,9 +10,20 @@ POLITICS = re.compile(
     r"foreign policy|white house|united nations|NATO|international relations|legislation|"
     r"trump|biden|putin|zelensky\w*|xi jinping|gaza|kremlin|ukraine|taiwan strait|"
     r"military|invasion|ceasefire|civil unrest|trade war|civil war|war footage|war zones?|"
-    r"ballot|coup d.etat|current affairs|breaking news|protests?|activism)\b|"
+    r"ballot|coup d.etat|current affairs|breaking news|protests?|activism|"
+    r"armed forces|armed conflict|conflicts?|warfare|cold war|world wars?|"
+    r"missiles?|nuclear weapons?|airstrikes?|bombings?|terroris\w*|rebel forces|"
+    r"counterterrorism|insurgency|blockade|annexation|regime change|armed revolution|"
+    r"embass(?:y|ies)|dictators?|foreign affairs|diplomatic|border(?:s| disputes?)?|"
+    r"territorial disputes?|state secrets?|espionage|legislators?|lawmakers?|"
+    r"cabinet minister|chancellor|governors?|democracy|voting|partisan|"
+    r"hamas|hezbollah|israel|palestin\w*|russia.s invasion|iranian regime|"
+    r"south china sea|north korea|the pentagon|the cia|the kgb)\b|"
+    r"(?<!star )(?<!star-)\bwars?\b|"
     r"政[治党局坛府策]|时政|时事|选举|大选|总统|总理|外交|议会|白宫|国会|投票选|关税|"
-    r"国际关系|地缘冲突|军事|战地|战事|战争|冲突局势|制裁|抗议|特朗普|川普|拜登|普京|俄乌|巴以|台海",
+    r"国际关系|地缘冲突|军事|战地|战事|战争|冲突局势|制裁|抗议|特朗普|川普|拜登|普京|俄乌|巴以|台海|"
+    r"政变|政权|内阁|执政|国家元首|领土|边界争端|领海争端|边境|军队|武装|军备|空袭|军演|"
+    r"导弹|核武|战场(?!景)|入侵(?!者|物种)|停火|大使馆|情报局|间谍战|北约|乌克兰|加沙|以色列|巴勒斯坦|哈马斯|地缘博弈",
     re.I,
 )
 # Signals of audio-only releases, opinion pieces and press bulletins, even from VFX sites.
@@ -54,6 +66,8 @@ def keep(row):
     if "/fxpodcasts/" in path or "/thevfxshow/" in path:
         return False
     if POLITICS.search(body) or NON_VISUAL.search(body) or BULLETIN.search(headline):
+        return False
+    if name in macro.CHANNELS and not macro.suitable(name, headline, body):
         return False
     if re.search(r"\b(?:why .{1,40} prices? (?:are|is)|price analysis)\b|价格分析|行情解读", title, re.I):
         return False

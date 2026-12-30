@@ -1,4 +1,7 @@
 import unittest
+from unittest.mock import patch
+import macro
+import update
 from selection import keep
 
 
@@ -26,6 +29,69 @@ class Selection(unittest.TestCase):
         self.assertFalse(keep(["Vox", "x", "x", "https://example.org/"]))
         self.assertFalse(keep(["fxguide", "x", "x", "https://example.org/fxpodcasts/1"]))
         self.assertFalse(keep(["test", "x", "", "https://example.org/", "", "", "大选", ""]))
+
+    def test_macro_subjects(self):
+        for channel, title in [
+            ("neo", "How a city builds a subway tunnel"),
+            ("neo", "How One NASA Image Tells Dozens of Stories"),
+            ("Atlas Pro", "The Geography of the Sahara"),
+            ("NASA Goddard", "Measuring ocean currents from space"),
+            ("The B1M", "Inside the world's deepest subsea tunnel"),
+            ("Epic Spaceman", "I shrink 10x every 21s until I'm an atom"),
+            ("melodysheep", "TIMELAPSE OF THE UNIVERSE"),
+            ("BBC Earth", "狐獴如何辨认入侵者"),
+            ("befores & afters", "绿巨人对战场景制作节选")
+        ]:
+            with self.subTest(channel=channel, title=title):
+                self.assertTrue(keep([channel, title, "", "https://example.org/"]))
+
+    def test_political_or_unrelated_topics_do_not_get_a_visual_override(self):
+        for name, title, description in [
+            ("neo", "A border dispute, mapped", "Glacier time-lapse"),
+            ("neo", "Satellite imagery of a military base", ""),
+            ("neo", "Why China Has Ships in the Desert", ""),
+            ("neo", "This Japanese Island Hides a Secret", ""),
+            ("neo", "How a bridge was made", "A ship used in an armed conflict"),
+            ("neo", "A portrait in 3D", "Meet the team"),
+            ("The B1M", "This new embassy construction", ""),
+            ("The B1M", "Podcast: Skyscrapers", "3D reconstruction"),
+            ("Atlas Pro", "Mountain map animation", "The political crisis at the border"),
+            ("NASA Goddard", "Live: Earth Science Briefing", "Satellite imagery"),
+            ("NASA Goddard", "Behind the scenes of our live event", ""),
+            ("Epic Spaceman", "我的创作过程", "用动画做纯口播"),
+            ("melodysheep", "A journey through space", "政治主题纪录片"),
+            ("BBC Earth", "4K documentary", "地缘冲突与边境问题"),
+        ]:
+            with self.subTest(name=name, title=title):
+                self.assertFalse(keep([name, title, description, "https://example.org/"]))
+        self.assertFalse(keep(["neo", "A new bridge", "", "https://example.org/",
+                               "", "", "桥梁建设", "关于领土争端的动画"]))
+
+    def test_macro_feeds(self):
+        ids = set()
+        for name, (channel, _, _) in macro.CHANNELS.items():
+            self.assertRegex(channel, r"^UC[\w-]{22}$")
+            self.assertNotIn(channel, ids)
+            ids.add(channel)
+            xml = f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="urn:yt">
+                <yt:channelId>{channel}</yt:channelId>
+                <entry><yt:videoId>Aa1234567_Z</yt:videoId>
+                <title>The Earth's rivers</title>
+                <published>2026-04-15T22:00:00Z</published>
+                <description>Join me on Patreon https://example.org
+                An aerial journey along the world's rivers.</description></entry>
+                <entry><yt:videoId>Aa1234567_X</yt:videoId>
+                <link href="https://www.youtube.com/shorts/Aa1234567_X"/></entry>
+                </feed>"""
+            with self.subTest(name=name), patch("update.fetch", return_value=xml) as fetch:
+                rows = list(update.items(name))
+                fetch.assert_called_once_with("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0][2:5], ["An aerial journey along the world's rivers.",
+                    "https://www.youtube.com/watch?v=Aa1234567_Z", "2026-04-16"])
+            with patch("update.fetch", return_value=xml.replace(channel, "wrong")):
+                with self.assertRaises(ValueError):
+                    list(update.items(name))
 
 
 if __name__ == "__main__":

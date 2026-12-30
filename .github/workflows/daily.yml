@@ -1,8 +1,8 @@
 name: Daily
 on:
   schedule:
-    # UTC schedule, 00:00 / 08:00 / 16:00 in Beijing.
-    - cron: '0 0,8,16 * * *'
+    # UTC schedule, every four hours, starting at midnight in Beijing.
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions: {}
