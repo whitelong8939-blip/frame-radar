@@ -84,6 +84,13 @@ textarea{height:145px}pre:empty{display:none}
 @media(max-width:980px){header{padding:13px 0;flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:space-between}main{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .choice{margin:0}#hero p{max-width:70%}.search input{width:180px}}
 @media(max-width:680px){body{width:92%}.brand{font-size:21px;gap:4px}.brand svg{width:23px}header{padding:12px 0 9px;gap:6px}.bar{gap:6px}.bar button,.search{padding:7px 10px;font-size:13px}.bar svg{width:15px}.search input{width:clamp(68px,22vw,150px)}nav{gap:7px;font-size:13px;overflow:auto}nav button{line-height:36px}#hero{height:360px;padding:20px;border-radius:13px}#hero img{width:100%;height:76%;object-position:center}#hero:after{background:linear-gradient(0deg,#141618 24%,#141618bc 52%,transparent 90%)}h1{font-size:27px;margin:10px 0;max-width:100%}#hero p{font-size:14px;max-width:100%}.line{margin-top:16px;gap:8px}.pill{padding:9px 15px}.step{right:16px;bottom:20px;gap:6px}.circle{width:39px;height:39px}.step span{font-size:12px;letter-spacing:0;margin-right:0}.step .circle{width:32px;height:32px}.mark{font-size:12px}.heading{display:block;margin:23px 0 13px}h2{font-size:20px}#msg{margin-top:6px;font-size:12px}.topics{gap:7px}.topics button{padding:5px 11px;font-size:13px}main{grid-template-columns:100%;gap:28px;margin-top:17px}}
 @media(max-width:365px){.step span,.bar button svg{display:none}.topics button{padding:5px 8px}}
+#libraryTabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;border-bottom:1px solid var(--line);margin:0 0 16px;font-size:14px;color:#b2b4b9}
+#libraryTabs button{padding:5px 0 9px;border-bottom:2px solid transparent}
+#libraryTabs .on{border-color:var(--lime)}
+.reason{margin:0 0 12px;font-size:12px;color:var(--lime)}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:5;max-width:95vw;padding:11px 16px;border-radius:14px;background:#24272af7;color:white;box-shadow:0 4px 32px #0006;border:1px solid #ffffff1f;display:flex;gap:15px;font-size:14px;white-space:nowrap}
+#notice button{color:var(--lime)}
+@media(max-width:450px){#libraryTabs{gap:7px 14px;font-size:13px}#notice{font-size:13px;bottom:15px;padding:10px 12px}}
 </style>
 <header>
 <a href="./" class="brand" onclick="event.preventDefault();go('精选')"><svg viewBox="0 0 32 32"><path d="M1 3h30l-4 7H9v5H1zM1 17h22l-4 7H9v6H1z"/></svg>FRAME <b>影像雷达</b></a>
@@ -92,6 +99,8 @@ textarea{height:145px}pre:empty{display:none}
 </header>
 <section id="hero" aria-label="推荐作品"></section>
 <div class="heading"><h2 id="heading"></h2><div id="msg"></div></div>
+<div id="libraryTabs" aria-label="关注与收藏分类" hidden></div>
+<div id="notice" role="status" hidden></div>
 <div class="topics" id="tags"></div>
 <div class="topics" id="styles" hidden></div>
 <main id="grid"></main>
@@ -788,13 +797,45 @@ const migrated=fav.map(href=>{
  }catch{return href}
 })
 if(migrated.some((v,i)=>v!==fav[i])){fav.splice(0,fav.length,...new Set(migrated));save('frameFav',fav)}
-const followed=c=>fav.includes(c.u)||fav.includes(channels.get(c.n))
+const saved=new Set(fav)
+const followed=c=>saved.has(c.u)||saved.has(channels.get(c.n))
+const myTabs=['全部动态','我的收藏','相似推荐','关注频道']
+let tab=myTabs[0],timer
+function inLibrary(c){
+ if(tab==='我的收藏')return !c.profile&&saved.has(c.u)
+ if(tab==='关注频道')return c.profile&&saved.has(c.u)
+ if(tab==='相似推荐')return !!c.match
+ return followed(c)
+}
+function flash(text){
+ clearTimeout(timer)
+ notice.hidden=false
+ notice.innerHTML=text
+ timer=setTimeout(()=>notice.hidden=true,4300)
+}
 function flip(a,t){const i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1)}
 let mode='精选',filter='',styleFilter='',expanded=false,slide=0,limit=30,picks=[]
 const modes=['精选','作品库','创作者与渠道','我的关注','偏好']
-function go(m){mode=m;filter=styleFilter=q.value='';expanded=m==='偏好';reset();window.scrollTo(0,0)}
+function go(m,next=myTabs[0]){
+ mode=m;tab=next;notice.hidden=true;filter=styleFilter=q.value='';expanded=m==='偏好'
+ reset();window.scrollTo(0,0)
+}
 function reset(){limit=30;slide=0;render()}
-function toggle(i){const c=cards[i];flip(fav,c.u);render();save('frameFav',fav)}
+function toggle(i){
+ const c=cards[i],adding=!saved.has(c.u)
+ flip(fav,c.u)
+ if(adding)saved.add(c.u);else saved.delete(c.u)
+ // Keep the item under the pointer when saving, including the active slide.
+ if(adding&&mode==='精选'){
+  document.querySelectorAll('[data-save="'+i+'"]').forEach(btn=>{
+   btn.outerHTML=favorite(c,btn.classList.contains('circle'))
+  })
+ }else render()
+ save('frameFav',fav)
+ if(c.profile)flash(adding?'已关注频道':'已取消关注')
+ else if(adding)flash(`已收藏 <button onclick="go('我的关注','我的收藏')">查看收藏</button><button onclick="go('我的关注','相似推荐')">看相似作品 →</button>`)
+ else flash('已取消收藏，推荐已调整')
+}
 function choose(t,style){
  if(mode==='偏好'){flip(boost,t);reset();save('frameBoost',boost);return}
  if(style)styleFilter=t===styleFilter?'':t
@@ -812,37 +853,73 @@ function art(c,hi=false){
 }
 function link(c,label,cls=''){return '<a class="'+cls+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.title)+'" href="'+esc(c.u)+'">'+label+'</a>'}
 function favorite(c,small=false){
- const on=fav.includes(c.u),s=c.profile?(on?'已关注':'关注'):(on?'已收藏':'收藏')
- return '<button title="'+s+'" aria-label="'+s+'" aria-pressed="'+on+'" class="'+(small?'circle ':'')+(on?'on':'')+'" onclick="toggle('+c.id+')">'+mark+(small?'':s)+'</button>'
+ const on=saved.has(c.u),s=c.profile?(on?'已关注':'关注'):(on?'已收藏':'收藏')
+ return '<button data-save="'+c.id+'" title="'+s+'" aria-label="'+s+'" aria-pressed="'+on+'" class="'+(small?'circle ':'')+(on?'on':'')+'" onclick="toggle('+c.id+')">'+mark+(small?'':s)+'</button>'
 }
 function spotlight(by=0){
  hero.hidden=!picks.length
  if(!picks.length){hero.innerHTML='';return}
  slide=(slide+by+picks.length)%picks.length
  const c=picks[slide]
- hero.innerHTML=art(c,true)+'<div class="mark">本期精选　/　'+esc(c.n)+'</div><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="line">'+link(c,'查看原作 '+arrow,'pill')+favorite(c,true)+'</div>'+(picks.length<2?'':'<div class="step"><span>0'+(slide+1)+' / 0'+picks.length+'</span><button class="circle" aria-label="上一个" onclick="spotlight(-1)">'+icon('M15 5l-7 7 7 7')+'</button><button class="circle" aria-label="下一个" onclick="spotlight(1)">'+icon('M9 5l7 7-7 7')+'</button></div>')
+ hero.innerHTML=art(c,true)+'<div class="mark">'+esc(c.match===c.n?'来自收藏过的频道':c.match?'根据收藏推荐 · '+c.match:'本期精选')+'　/　'+esc(c.n)+'</div><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="line">'+link(c,'查看原作 '+arrow,'pill')+favorite(c,true)+'</div>'+(picks.length<2?'':'<div class="step"><span>0'+(slide+1)+' / 0'+picks.length+'</span><button class="circle" aria-label="上一个" onclick="spotlight(-1)">'+icon('M15 5l-7 7 7 7')+'</button><button class="circle" aria-label="下一个" onclick="spotlight(1)">'+icon('M9 5l7 7-7 7')+'</button></div>')
 }
-function relevance(c){
- const days=c.date?(Date.parse(rows[0][4])-Date.parse(c.date))/86400000:0
- const focus=c.styles.length>0?1:0
- return 80*followed(c)+20*c.all.filter(k=>boost.includes(k)).length+focus+(c.profile?-4:Math.max(0,4-days/7))+(c.img?0.05:0)
+// Rebuild from the current bookmarks so undoing a save undoes its influence.
+// Channel follows and explicit topic boosts remain independent.
+function rank(){
+ const weights=new Map()
+ const signals=c=>[
+  ...c.styles.map(k=>['style:'+k,k,6]),
+  ...c.tags.map(k=>['topic:'+k,k,2.5]),
+  ...(c.u.startsWith('https://www.youtube.com/watch')?[['channel:'+c.n,c.n,7]]:[])
+ ]
+ for(const c of cards){
+  if(c.profile||!saved.has(c.u))continue
+  for(const [key] of signals(c))weights.set(key,(weights.get(key)||0)+1)
+ }
+ const newest=Date.parse(rows[0][4])
+ for(const c of cards){
+  c.match=''
+  const manual=c.all.filter(k=>boost.includes(k)).length
+  if(c.profile){c.score=-4+manual*16+(saved.has(c.u)?2:0);continue}
+  const days=Math.max(0,(newest-Date.parse(c.date))/86400000)
+  let score=0,strongest=0
+  if(!saved.has(c.u)){
+   for(const [key,label,weight] of signals(c)){
+    const strength=weight*Math.log2(1+Math.min(6,weights.get(key)||0))
+    if(strength>strongest){strongest=strength;c.match=label}
+    score+=strength
+   }
+  }
+  const freshness=2**(-days/12)
+  const preference=16*Math.min(2,manual)+(saved.has(channels.get(c.n))?22:0)
+  c.score=(preference+Math.min(score,19)+4)*freshness+(c.styles.length?1:0)+(c.img?0.05:0)
+  if(saved.has(c.u))c.score=-3
+ }
 }
 function card(c){
- return '<article class="'+(c.profile?'person':'')+'">'+(c.profile?'':link(c,art(c)+'<i>'+arrow+'</i>','poster'))+'<div class="meta"><strong>'+(filter||c.tags[0])+'</strong> / '+esc(c.n)+(c.profile&&c.n==='YouTube 频道'&&sourceNames.has(c.title)?' · 订阅源':'')+(c.date?'<time>'+esc(c.date)+'</time>':'')+'</div><h3>'+link(c,esc(c.title))+'</h3><p>'+esc(c.desc)+'</p><footer>'+(c.profile?link(c,c.cta+' '+arrow)+(c.backup?link({u:c.backup,title:c.title+' YouTube 备用搜索'},'备用搜索'):''):'<button onclick="showText('+c.id+')">原文与翻译</button>')+favorite(c)+'</footer></article>'
+ const why=c.match&&(mode==='精选'||mode==='我的关注'&&tab==='相似推荐')?'<div class="reason">根据你的收藏推荐 · '+esc(c.match)+'</div>':''
+ return '<article class="'+(c.profile?'person':'')+'">'+(c.profile?'':link(c,art(c)+'<i>'+arrow+'</i>','poster'))+'<div class="meta"><strong>'+(filter||c.tags[0])+'</strong> / '+esc(c.n)+(c.profile&&c.n==='YouTube 频道'&&sourceNames.has(c.title)?' · 订阅源':'')+(c.date?'<time>'+esc(c.date)+'</time>':'')+'</div><h3>'+link(c,esc(c.title))+'</h3><p>'+esc(c.desc)+'</p>'+why+'<footer>'+(c.profile?link(c,c.cta+' '+arrow)+(c.backup?link({u:c.backup,title:c.title+' YouTube 备用搜索'},'备用搜索'):''):'<button onclick="showText('+c.id+')">原文与翻译</button>')+favorite(c)+'</footer></article>'
 }
 function render(){
- const prefs=mode==='偏好'
+ const prefs=mode==='偏好',mine=mode==='我的关注'
+ rank()
+ libraryTabs.hidden=!mine
+ libraryTabs.innerHTML=mine?myTabs.map(t=>`<button class="${tab===t?'on':''}" aria-pressed="${tab===t}" onclick="go('我的关注',this.textContent)">${t}</button>`).join(''):''
  nav.innerHTML=modes.map(t=>'<button class="'+(mode===t?'on':'')+'" onclick="go(this.textContent)">'+t+'</button>').join('')
  tags.innerHTML=(prefs?'':'<button class="'+(!filter?'on':'')+'" onclick="filter=styleFilter=\'\';reset()">全部</button>')+tagButtons(topics,false)+(prefs?'':'<button class="choice" onclick="expanded=!expanded;render()">风格筛选'+(styleFilter?' · '+styleFilter:'')+(expanded?' −':' ＋')+'</button>')
  styles.hidden=!expanded
  styles.innerHTML=tagButtons(Object.keys(methods),true)
  const search=q.value.trim().toLowerCase().split(/\s+/)
  let a=cards.filter(c=>(!filter||c.tags.includes(filter))&&(!styleFilter||c.styles.includes(styleFilter))&&
-  (mode!=='我的关注'||followed(c))&&(mode!=='作品库'||!c.profile)&&(mode!=='创作者与渠道'||c.profile)&&search.every(k=>c.text.includes(k)))
- if(mode==='精选'||prefs)a.sort((a,b)=>relevance(b)-relevance(a))
+  (!mine||inLibrary(c))&&(mode!=='作品库'||!c.profile)&&(mode!=='创作者与渠道'||c.profile)&&search.every(k=>c.text.includes(k)))
+ if(mode==='精选'||prefs||(mine&&tab==='相似推荐'))a.sort((a,b)=>b.score-a.score)
+ if(mine&&tab==='我的收藏'){
+  const order=new Map(fav.map((v,i)=>[v,i]))
+  a.sort((a,b)=>order.get(b.u)-order.get(a.u))
+ }
  if(mode==='精选')a=a.slice(0,50)
  const top=mode==='精选'&&!filter&&!styleFilter&&!q.value.trim()
- const images=a.filter(c=>c.img&&(followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
+ const images=a.filter(c=>c.img&&!saved.has(c.u)&&(c.match||followed(c)||c.all.some(t=>boost.includes(t))||!c.img.includes('ytimg.com')))
  const lead=images.filter(c=>/vfx breakdown|motion design|3D ribbon|arsenal state|VHS|campaign|Houdini|holiday mess|visual effects|short film/i.test(c.t)&&Date.parse(rows[0][4])-Date.parse(c.date)<10*86400000)
  lead.sort((a,b)=>Number(/vfx breakdown/i.test(b.t))-Number(/vfx breakdown/i.test(a.t)))
  picks=top?[...new Set([...((boost.length||fav.length)?images:lead),...images])].slice(0,5):[]
@@ -850,7 +927,12 @@ function render(){
  spotlight()
  heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
  msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每 8 小时更新 · 北京时间 00:00 / 08:00 / 16:00'
+ if(mine&&tab==='关注频道')msg.textContent='关注过的创作者和渠道。已接入订阅源的作品会出现在「全部动态」。'
+ if(mine&&tab==='相似推荐')msg.textContent='根据已收藏作品的风格、主题和频道，优先推荐近期作品。'
+ if(mine&&tab==='我的收藏')msg.textContent='最近收藏的作品排在前面。取消收藏会同步调整推荐。'
  grid.innerHTML=a.slice(0,limit).map(card).join('')||'<p>'+(mode==='我的关注'&&!fav.length?'点击作品的「收藏」或频道的「关注」，就能在这里找到它们。':'没有匹配的内容，试试其他关键词或筛选条件。')+'</p>'
+ if(mine&&tab==='相似推荐'&&!a.length&&!filter&&!styleFilter&&!q.value.trim())
+  grid.innerHTML='<p>还没有匹配的作品。收藏感兴趣的作品后，新收录的同类内容会优先出现在这里。</p>'
  more.hidden=a.length<=limit
 }
 function translateBox(s,translation=''){txt.value=s;result.textContent=translation;box.showModal()}
