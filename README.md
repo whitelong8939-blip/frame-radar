@@ -17,7 +17,9 @@
 
 选择「宏观影像与知识可视化」后，可以用地图动画、地貌演化、卫星影像、尺度变化、超级工程等标签筛选。点「查看同类频道」可关注具体作者。在「偏好」中点亮主题或风格，即可优先推荐。普通首页也会展示这类作品。
 
-专题订阅 Atlas Pro、Epic Spaceman、NASA Goddard、melodysheep、The B1M 和 neo。新频道跳过标为 Shorts 的条目。neo 的视频还需在标题中匹配自然地理、城市基建或科学影像主题。频道配置与专题筛选在 macro.py。符合条件的旧作品也会出现在专题里。「星球研究所」仍为 YouTube 搜索入口。
+专题订阅 Atlas Pro、Epic Spaceman、NASA Goddard、melodysheep、The B1M 和 neo。新频道跳过标为 Shorts 的条目。neo 的视频还需在标题中匹配自然地理、城市基建或科学影像主题。频道配置与专题筛选在 macro.py。符合条件的旧作品也会出现在专题里。「星球研究所」仍为 YouTube 搜索入口。GeoDiode 为手动选片和频道入口。
+
+订阅临时不可用时，6 个专题频道会尝试使用各自的公开作品列表。无准确日期的作品不显示日期，在未筛选的作品库中排在最后，订阅恢复后会补入可核实的发布日期。手动整理的部分作品使用创作者官网或同一作品的 Nebula 发布日期。专题按内容匹配、频道多样性和个人偏好排列。
 
 ## 轮播封面
 
@@ -29,7 +31,7 @@
 
 ## 更新与发布
 
-每 4 小时更新一次。每天北京时间 00:00、04:00、08:00、12:00、16:00 和 20:00 由 GitHub Actions 排队运行，实际完成时间可能稍晚。每轮最多归档 50 条新链接，按 URL 去重，符合筛选条件的历史作品继续保存在「作品库」。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、何同学、Kurzgesagt、Corridor Crew、Apple 和上述 6 个专题频道的 YouTube 公开订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
+每 4 小时更新一次。每天北京时间 00:00、04:00、08:00、12:00、16:00 和 20:00 由 GitHub Actions 排队运行，实际完成时间可能稍晚。每轮最多归档 50 条新链接，按 URL 去重，符合筛选条件的历史作品继续保存在「作品库」。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、何同学、Kurzgesagt、Corridor Crew、Apple 和上述 6 个专题频道的 YouTube 公开订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。定时任务没有产生变更时，跳过重复发布。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
 
 修改 template.html 后用 Python 3.12 运行 `python update.py build` 生成单文件网页。执行更新需先安装 curl 和 `pip install -r requirements.txt`，再运行 `python update.py`。将 index.html 提交到 main 分支即可触发 Publish。自行部署时请将 Pages 的发布方式设为 GitHub Actions。
 

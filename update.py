@@ -291,7 +291,7 @@ def update(old):
     new = [r for r in new if keep(r)]
     for row in new:
         if row[0] in macro.CHANNELS and not row[7]:
-            row[7] = row[0] + " · " + " / ".join(macro.CHANNELS[row[0]][2][:2])
+            row[7] = row[0] + " 出品。原频道未提供可用的文字简介。"
     print(f"New: {len(new)}. Archive: {len(old)+len(new)}")
     archive = sorted(new + old, key=lambda r: r[4], reverse=True)
     with cf.ThreadPoolExecutor(4) as pool:

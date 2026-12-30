@@ -42,6 +42,7 @@ OFF_TOPIC = re.compile(
     r"briefing|press event|press kit|podcasts?|live(?:stream)?|webcast|"
     r"announcement|trailer|teaser|vlog|opinions?|debate|reaction|reviews?|"
     r"behind the scenes|meet the team|careers?|meet (?:a|the|our)|shorts|"
+    r"who is epic spaceman|channel intro|messed up|blame\w*|scandals?|"
     r"crim(?:e|inal)s?|theft|robber\w*|heist|murders?|prisons?|smuggl\w*|"
     r"border\w*|territor\w*|disputes?|regime\w*|embass\w*|riots?|army|"
     r"crisis|power struggle|diplomac\w*|economy|economics?|housing prices?)\b|"
@@ -65,8 +66,9 @@ def suitable(name, title, body):
         return bool(SCIENCE.search(body) or LAND.search(body))
     if name == "Atlas Pro":
         return bool(LAND.search(body) or SCIENCE.search(body) or re.search(
-            r"\b(?:geograph\w*|flora|fauna|ecolog\w*|species|animals?|birds?|trees?|"
-            r"plants?|extinct\w*|maps?|biodiversity|ecosystems?|wildlife)\b", body, re.I))
+            r"\b(?:\w*geograph\w*|flora|fauna|ecolog\w*|species|animals?|birds?|trees?|"
+            r"plants?|extinct\w*|maps?|biodiversity|ecosystems?|wildlife|redwoods?|"
+            r"bogs?|wetlands?|sahara|atlas of)\b", body, re.I))
     if name == "melodysheep":
         return bool(SCIENCE.search(body) or LAND.search(body))
     return name == "Epic Spaceman"
