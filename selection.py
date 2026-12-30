@@ -26,7 +26,7 @@ TALK = re.compile(
     r"\b(?:interviews?|in conversation|speaks? (?:with|to)|talks? (?:with|about)|"
     r"chat with|explains?|discuss(?:es|ion)?|lectures?|monologues?|commentary|"
     r"live streams?|livestream|reaction|reacts?|tutorial|reviews?|recap|"
-    r"rant|news|announcements?|opinion|Q\s*(?:&|and)\s*A)\b|"
+    r"advice|opinion|rant|news|announcements?|opinion|Q\s*(?:&|and)\s*A)\b|"
     r"访谈|专访|采访|问答|直播|漫谈|评测|讲座|观点|评论|解读|说说|聊聊|讲解|复盘|发布会", re.I
 )
 VISUAL = re.compile(
@@ -39,7 +39,7 @@ VISUAL = re.compile(
 )
 BULLETIN = re.compile(
     r"\b(?:top ten feature films|shortlists?|short films battling for an academy award|"
-    r"winners announced|congrats to|t-shirt|merchandise|trailer reaction)\b|"
+    r"awards buzz|winners announced|congrats to|t-shirt|merchandise|trailer reaction)\b|"
     r"入围名单|初选名单|获奖名单|年度十佳长片|热搜速览", re.I
 )
 
@@ -54,6 +54,17 @@ def keep(row):
     if "/fxpodcasts/" in path or "/thevfxshow/" in path:
         return False
     if POLITICS.search(body) or NON_VISUAL.search(body) or BULLETIN.search(headline):
+        return False
+    if name == "fxguide" and "/quicktakes/" in path and not VISUAL.search(body):
+        return False
+    if name == "Corridor Crew" and not (
+        VISUAL.search(title) or re.search(
+            r"\b(we (made|built|recreated|filmed)|simulation|what happens to|recreat\w*|"
+            r"breakdown|before and after|making of|stunt sequence|visual effects test)\b", title, re.I
+        )
+    ):
+        return False
+    if re.search(r"\b(has no shame|controversy|AI slop|hot take|channel update|listen to .{1,48}advice)\b|锐评|吐槽|热点快评",body,re.I):
         return False
     if TALK.search(headline) and not VISUAL.search(body):
         return False

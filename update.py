@@ -55,6 +55,9 @@ def text(raw):
 
 def summary(raw):
     excerpt = re.split(r" #| Subscribe:| The post |\[Watch\]|https?://|\[Read more\]", text(raw))[0].strip()
+    if re.match(r"^(?:Our videos are made possible|Avoid your blindspots|Sources & further reading|"
+                r"Sponsor(?:ed)? (?:by|segment)|Try .{0,55} for free|Sign up for)", excerpt, re.I):
+        return ""
     if len(excerpt) <= 210:
         return excerpt
     end = excerpt.rfind(". ", 40, 210)
