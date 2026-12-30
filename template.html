@@ -100,30 +100,29 @@ textarea{height:145px}pre:empty{display:none}
 <dialog id="box"><button style="float:right" onclick="box.close()" aria-label="关闭" class="circle">✕</button><h3>快捷翻译</h3><textarea id="txt" aria-label="原文" placeholder="粘贴外语文字，或在页面选中文字后按 Alt + T"></textarea><pre id="result"></pre><p>本机英译中需要浏览器支持，首次可能下载语言包。使用外部翻译才会向所选网站发送文字。</p><div class="bar" style="flex-wrap:wrap"><button onclick="localTranslate()">本机英译中</button><button onclick="externalT(0)">百度翻译 ↗</button><button onclick="externalT(1)">Google ↗</button></div></dialog>
 <script>
 const rows=DATA_HERE;
-const profiles=`张大鹏|导演|啥是佩奇|从爷爷找佩奇的故事看方言、误会与品牌露出。
-贾樟柯|导演|一个桶 Apple|长途返程的故事里，一只白色塑料桶串起家人与故乡。
-王子逸|导演|阿年 Apple|从小女孩的视角重构年兽传说。
+const profiles=`张大鹏|导演|https://www.youtube.com/watch?v=7zOUJGYzHQY|从爷爷找佩奇的故事看方言、误会与品牌露出。
+贾樟柯|导演|https://www.youtube.com/watch?v=Eu-TqfxpfgU|长途返程的故事里，一只白色塑料桶串起家人与故乡。
+王子逸|导演|https://www.youtube.com/watch?v=t-9YuIg7R1I|从小女孩的视角重构年兽传说。
 彭浩翔|导演|广告|留意日常对白里的黑色幽默。
 陈可辛|导演|三分钟 Apple|用站台倒计时推动亲情短片。
 Michel Gondry|导演|advertising|实拍机关、循环空间和手工质感。
 Spike Jonze|导演|KENZO World|舞蹈、身体表演与空间调度。
-深圳素人|国内视效||按名称检索作品，尚未核实本人主页。
-何同学|国内视效|https://space.bilibili.com/163637592/video|科技实验与创意装置的镜头设计。
-影视飓风|国内视效|https://space.bilibili.com/946974/video|器材实验、实拍挑战与制作幕后。
+深圳素人|国内视效|深圳素人 视效 短片|按名称找短片，尚未核实本人频道。
+何同学|国内视效|https://www.youtube.com/channel/UCwffSP9kO8pMZVr1Ugqvbzw/videos|科技实验与创意装置的镜头设计。
+影视飓风|国内视效|https://www.youtube.com/@mediastorm6801/videos|器材实验、实拍挑战与制作幕后。
 亿点点不一样|国内视效|创意短片|团队创意实验与拍摄挑战。
 特效小哥|国内视效|特效合成 幕后|主题检索，查找国内特效合成创作者。
 大谷的游戏创作小屋|国内视效|虚幻引擎|游戏引擎、场景搭建和实时视觉实验。
 小策|导演|广场往事|乡村人物、群像调度与喜剧反转。
-星球研究所|深度纪录||地图动画与地理叙事。
+星球研究所|深度纪录|Institute for Planets 中国地理 影像|地图动画与地理叙事。
 Stash|广告|https://www.stashmedia.tv/|广告、产品影片与动画设计选集。
 Motionographer|视效|https://motionographer.com/|动态设计与动画工作室新作。
 Short of the Week|导演|https://www.shortoftheweek.com/|独立短片、节展入围和导演自述。
-Directors Notes|导演|https://directorsnotes.com/|独立电影人的访谈和拍摄笔记。
-fxguide|视效|https://www.fxguide.com/|电影视效技术访谈和制作幕后。
+Directors Notes|导演|https://directorsnotes.com/|独立短片及导演的拍摄笔记。
+fxguide|视效|https://www.fxguide.com/|电影视效技术文章与拍摄案例。
 befores & afters|视效|https://beforesandafters.com/|视效分层、拍摄现场和制作特辑。
 BBC Earth|深度纪录|https://www.youtube.com/@bbcearth/videos|自然纪录片和野生动物摄影。
-Fern|深度纪录|https://www.youtube.com/@fern-tv/videos|三维还原与调查叙事。
-Vox|深度纪录|https://www.youtube.com/@Vox/videos|新闻解释与信息设计。
+Branch Education|深度纪录|https://www.youtube.com/@BranchEducation/videos|通过三维剖面与动画还原机械和电子设备的工作原理。
 Kurzgesagt|深度纪录|https://www.youtube.com/@kurzgesagt/videos|科学动画与统一的插画语言。
 可灵|AI 影像|最新模型 动画 短片|优先找新版本的叙事成片。
 可灵作品库|AI 影像|https://klingai.com/|可灵官方产品与生成视频创作入口。
@@ -133,7 +132,7 @@ Runway AIFF|AI 影像|https://aiff.runwayml.com/|AI 电影节入围与获奖作�
 D&AD|广告|https://www.dandad.org/|影视广告与制作工艺奖项。
 Apple|广告|https://www.youtube.com/@Apple/videos|产品影片、实拍与品牌短片。
 BUCK|广告|https://buck.co/|混合媒介与动画广告。
-Nike|广告|品牌广告|运动叙事与匹配剪辑。
+Nike|广告|https://www.youtube.com/user/nike/videos|运动叙事与匹配剪辑。
 Corridor Crew|视效|https://www.youtube.com/@CorridorCrew/videos|系列节目 VFX Artists React 拆解电影特效。
 Kevin Parry|视效|https://www.youtube.com/@kevinparry/videos|定格动画与视觉错觉。`.split('\n').map(x=>x.split('|'))
 const icon=(path,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
@@ -149,23 +148,31 @@ const methods={
  '幕后':/making of|幕后|behind the scenes|breakdown|on the set|拍摄|片场/i,
  '自然地理':/BBC Earth|地理|地图|自然|生态|nature|wildlife/i,
  '电影节与奖项':/awards?|winners?|oscar|festival|电影节|创意节|获奖/i,
- '知识可视化':/Vox|Kurzgesagt|星球研究所|科普|可视化|科教/i,
+ '知识可视化':/Kurzgesagt|星球研究所|科普|可视化|科教/i,
  '可灵':/可灵|Kling/i
 }
-const sourceNames=new Set(['Directors Notes','Stash','Motionographer','fxguide','Short of the Week','befores & afters','Apple','Vox','Kurzgesagt','BBC Earth','Corridor Crew'])
+const sourceNames=new Set(['Directors Notes','Stash','Motionographer','fxguide','Short of the Week','befores & afters','Apple','何同学','Kurzgesagt','BBC Earth','Corridor Crew'])
 const cards=rows.map(([n,t,d,u,date,img,title,desc])=>{
  const s=[n,t,d,title,desc].join(' ')
  const tags=[]
+ if(n==='何同学'||n==='影视飓风')tags.push('国内视效')
  if(/Directors Notes|Short of the Week|director |导演/i.test(s))tags.push('导演')
  if(/\bKling\b|\bRunway\b|\bAI[- ](film|short|video|generat|animation)|可灵|AI 广告/i.test(s))tags.unshift('AI 影像')
- if(/documentary|BIFA doc|纪录片|纪录短片|BBC Earth|Vox|Kurzgesagt/i.test(s))tags.unshift('深度纪录')
+ if(/documentary|BIFA doc|纪录片|纪录短片|BBC Earth|Kurzgesagt/i.test(s))tags.unshift('深度纪录')
  if(methods['品牌短片'].test(s)||/Nourison|阿森纳|Nexus Studios/i.test(s))tags.push('广告')
  if(!tags.length||/VFX|动画|视效|Motionographer|fxguide|特效|\bCGI?\b/i.test(s))tags.push('视效')
  return {n,t,d,u,date,img,title,desc,tags}
 })
+const ytFind=term=>'https://www.youtube.com/results?search_query='+encodeURIComponent(term.trim())
+const fallback={'张大鹏':'张大鹏 啥是佩奇 What is Peppa','贾樟柯':'贾樟柯 Apple 一个桶 The Bucket','王子逸':'王子逸 Apple 阿年 Nian','何同学':'HTX Studio 何同学','影视飓风':'影视飓风 MediaStorm','Nike':'Nike brand films commercials'}
 for(const [title,tag,l,desc] of profiles){
- const direct=l.startsWith('https'), feed=sourceNames.has(title)
- cards.push({title,desc,tags:[tag],profile:true,n:feed?'已配置订阅':direct?'原站入口':'B 站检索',u:direct?l:'https://search.bilibili.com/all?keyword='+encodeURIComponent((title+' '+l).trim())})
+ const direct=l.startsWith('https://')
+ const u=direct?l:ytFind((l.startsWith(title)?'':title+' ')+l)
+ const yt=u.startsWith('https://www.youtube.com/')
+ const video=yt&&u.includes('/watch?')
+ const n=!direct?'YouTube 搜索':video?'YouTube 原片':yt?'YouTube 频道':sourceNames.has(title)?'已配置订阅':'原站入口'
+ const backup=fallback[title]?ytFind(fallback[title]):''
+ cards.push({title,desc,tags:[tag],profile:true,n,u,backup,cta:!direct?'搜索作品':video?'观看影片':yt?'进入频道':'前往'})
 }
 const channels=new Map()
 cards.forEach((c,i)=>{
@@ -179,6 +186,17 @@ cards.forEach((c,i)=>{
 function read(k){try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch{return []}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{msg.textContent='浏览器未允许存储，本次设置仅在页面内有效。'}}
 const fav=read('frameFav'),boost=read('frameBoost')
+// Retain existing local follows when an entry moves to a different platform.
+const migrated=fav.map(href=>{
+ try{
+  const u=new URL(href)
+  if(u.hostname==='www.youtube.com')return href
+  const term=u.searchParams.get('keyword')?.trim()
+  const old={'/163637592/video':'何同学','/946974/video':'影视飓风'}[u.pathname] || (term&&cards.find(c=>c.profile&&(term===c.title||term.startsWith(c.title+' ')))?.title)
+  return (old&&cards.find(c=>c.profile&&c.title===old)?.u)||href
+ }catch{return href}
+})
+if(migrated.some((v,i)=>v!==fav[i])){fav.splice(0,fav.length,...new Set(migrated));save('frameFav',fav)}
 const followed=c=>fav.includes(c.u)||fav.includes(channels.get(c.n))
 function flip(a,t){const i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1)}
 let mode='精选',filter='',styleFilter='',expanded=false,slide=0,limit=30,picks=[]
@@ -216,10 +234,10 @@ function spotlight(by=0){
 function relevance(c){
  const days=c.date?(Date.parse(rows[0][4])-Date.parse(c.date))/86400000:0
  const focus=c.styles.length>0?1:0
- return 80*followed(c)+20*c.all.filter(k=>boost.includes(k)).length+focus+(c.profile?-4:Math.max(0,4-days/7))+(c.img?0.05:0)-(c.n==='Vox'?1:0)
+ return 80*followed(c)+20*c.all.filter(k=>boost.includes(k)).length+focus+(c.profile?-4:Math.max(0,4-days/7))+(c.img?0.05:0)
 }
 function card(c){
- return '<article class="'+(c.profile?'person':'')+'">'+(c.profile?'':link(c,art(c)+'<i>'+arrow+'</i>','poster'))+'<div class="meta"><strong>'+(filter||c.tags[0])+'</strong> / '+esc(c.n)+(c.date?'<time>'+esc(c.date)+'</time>':'')+'</div><h3>'+link(c,esc(c.title))+'</h3><p>'+esc(c.desc)+'</p><footer>'+(c.profile?link(c,'前往 '+arrow):'<button onclick="showText('+c.id+')">原文与翻译</button>')+favorite(c)+'</footer></article>'
+ return '<article class="'+(c.profile?'person':'')+'">'+(c.profile?'':link(c,art(c)+'<i>'+arrow+'</i>','poster'))+'<div class="meta"><strong>'+(filter||c.tags[0])+'</strong> / '+esc(c.n)+(c.profile&&c.n==='YouTube 频道'&&sourceNames.has(c.title)?' · 订阅源':'')+(c.date?'<time>'+esc(c.date)+'</time>':'')+'</div><h3>'+link(c,esc(c.title))+'</h3><p>'+esc(c.desc)+'</p><footer>'+(c.profile?link(c,c.cta+' '+arrow)+(c.backup?link({u:c.backup,title:c.title+' YouTube 备用搜索'},'备用搜索'):''):'<button onclick="showText('+c.id+')">原文与翻译</button>')+favorite(c)+'</footer></article>'
 }
 function render(){
  const prefs=mode==='偏好'
@@ -240,7 +258,7 @@ function render(){
  if(picks.length&&a.length>6&&!fav.length&&!boost.length)a=[...a.filter(c=>!picks.includes(c)),...picks]
  spotlight()
  heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
- msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'已配置订阅的频道将尝试自动收录。其他入口需前往原站查看。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每日 08:00 北京时间计划更新'
+ msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+'　/　每日 08:00 北京时间计划更新'
  grid.innerHTML=a.slice(0,limit).map(card).join('')||'<p>'+(mode==='我的关注'&&!fav.length?'点击作品的「收藏」或频道的「关注」，就能在这里找到它们。':'没有匹配的内容，试试其他关键词或筛选条件。')+'</p>'
  more.hidden=a.length<=limit
 }

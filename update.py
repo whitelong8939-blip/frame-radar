@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from selection import keep
 import re
 import subprocess
 import sys
@@ -25,7 +26,7 @@ FEEDS = {
 }
 CHANNELS = {
     "BBC Earth": "UCwmZiChSryoWQCZMIQezgTg",
-    "Vox": "UCLXo7UDZvByw2ixzpQCufnA",
+    "何同学": "UCwffSP9kO8pMZVr1Ugqvbzw",
     "Kurzgesagt": "UCsXVk37bltHxD1rDPwtNM8Q",
     "Corridor Crew": "UCSpFnDQr88xCZ80N-X7t0nQ",
     "Apple": "UCE_M8A5yxnLfW0KghEeajjw",
@@ -138,6 +139,8 @@ def translate(rows):
                 if re.search(r"原始内容存档|原文存档|原始内容归档", decoded):
                     decoded = re.sub(r"^.*?\)\.?\s*", "", decoded, count=1)
                 decoded = decoded.replace("长尾马戏团", "长尾猕猴").replace("苹果卫视", "Apple Watch")
+                if re.search(r"[一-鿿]{2,}", row[j+1]):
+                    decoded = row[j+1]
                 row.append((decoded or row[j+1]) if row[j+1] else "")
 
 
@@ -149,17 +152,19 @@ def update(old):
         if not any(batches):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):
-            if row[3] not in known:
+            if row[3] not in known and keep(row):
                 known.add(row[3])
                 new.append(row)
         new = list(pool.map(cover, new[:50]))
     if new:
         translate(new)
+    new = [r for r in new if keep(r)]
     print(f"New: {len(new)}. Archive: {len(old)+len(new)}")
     return sorted(new + old, key=lambda r: r[4], reverse=True)
 
 
 def build(rows):
+    rows = [r for r in rows if keep(r)]
     if not rows or not all(len(r) == 8 and r[3].startswith("https://")
                            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[4]) for r in rows):
         raise ValueError("Invalid or empty collection")
@@ -172,4 +177,5 @@ def build(rows):
 
 if __name__ == "__main__":
     previous = json.loads(DATA.read_text()) if DATA.exists() else []
+    previous = [r for r in previous if keep(r)]
     build(previous if "build" in sys.argv else update(previous))

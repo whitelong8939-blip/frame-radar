@@ -8,11 +8,15 @@
 
 - 点击「偏好」调整推荐主题。「我的关注」会显示收藏的作品和关注的来源。浏览器本地保存这些设置，不会向仓库同步。
 - 选中一段外语文字按 Alt + T，或点击翻译。本机英译中需要支持 Translator API 的浏览器和语言包。使用外部翻译按钮才会把输入框内的文字发送给所选网站。
-- 网站内聚合新作，不发送系统通知。未接入订阅的账号提供原站链接或 B 站检索入口。
+- 网站内聚合新作，不发送系统通知。未接入订阅的账号提供YouTube 影片、频道、搜索或机构官网入口。部分影片可能被原作者下架或有地区限制，可用备用搜索查找同名作品。
+
+## 筛选范围
+
+优先收录创意广告、视效和动画、自然摄影、科普可视化及导演作品。根据来源、标题、简介和译文排除政治时事、纯口播、播客及无作品展示的资讯简报。筛选规则位于 selection.py，既应用于新增数据，也应用于存量作品。没有逐帧或音轨识别，标题与内容不符时可能误判。YouTube 搜索和外部频道页由平台控制，站内筛选仅覆盖已收录的内容。
 
 ## 更新与发布
 
-每天北京时间 08:00 由 GitHub Actions 排队运行，每轮最多归档 50 条新链接。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、Vox、Kurzgesagt、Corridor Crew 和 Apple 的 YouTube 频道订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
+每天北京时间 08:00 由 GitHub Actions 排队运行，每轮最多归档 50 条新链接。首批包含人工整理的条目。来源为 Stash、Directors Notes、befores & afters、Short of the Week、Motionographer 和 fxguide。另尝试读取 BBC Earth、何同学、Kurzgesagt、Corridor Crew 和 Apple 的 YouTube 频道订阅。源站和网络可用性会影响收录，单个来源失败会跳过，全部失败保留上一版。免费公开仓库长时间没有活动时 GitHub 可能暂停计划任务，必要时可在 Actions 中恢复并手动运行 Daily。
 
 修改 template.html 后用 Python 3.12 运行 `python update.py build` 生成单文件网页。执行更新需先安装 curl 和 `pip install -r requirements.txt`，再运行 `python update.py`。将 index.html 提交到 main 分支即可触发 Publish。自行部署时请将 Pages 的发布方式设为 GitHub Actions。
 
