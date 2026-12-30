@@ -56,6 +56,8 @@ def text(raw):
 
 def summary(raw):
     excerpt = re.split(r" #| Subscribe:| The post |\[Watch\]|https?://|\[Read more\]", text(raw))[0].strip()
+    if excerpt.startswith('#'):
+        return ''
     if re.match(r"^(?:Our videos are made possible|Avoid your blindspots|Sources & further reading|"
                 r"Sponsor(?:ed)? (?:by|segment)|Try .{0,55} for free|Sign up for)", excerpt, re.I):
         return ""
@@ -150,13 +152,19 @@ def translate(rows):
 
 def update(old):
     known = {r[3] for r in old}
+    videos = {(r[0], r[1].casefold(), r[4]) for r in old if r[0] in CHANNELS}
     new = []
     with cf.ThreadPoolExecutor(4) as pool:
         batches = list(pool.map(source, SOURCES))
         if not any(batches):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):
+            video = (row[0], row[1].casefold(), row[4])
+            if row[0] in CHANNELS and video in videos:
+                continue
             if row[3] not in known and keep(row):
+                if row[0] in CHANNELS:
+                    videos.add(video)
                 known.add(row[3])
                 new.append(row)
         new = list(pool.map(cover, new[:50]))
@@ -167,7 +175,12 @@ def update(old):
     archive = sorted(new + old, key=lambda r: r[4], reverse=True)
     with cf.ThreadPoolExecutor(4) as pool:
         archive = list(pool.map(measure, archive))
-    print(f"HD covers: {sum(len(r)>8 and r[8]['w']>=1200 and r[8]['h']>=600 for r in archive)}")
+    added = datetime.now(CST).isoformat(timespec="seconds")
+    for row in new:
+        if len(row) == 8:
+            row.append({})
+        row[8]["added"] = added
+    print(f"HD covers: {sum(len(r)>8 and r[8].get('w',0)>=1200 and r[8].get('h',0)>=600 for r in archive)}")
     return archive
 
 

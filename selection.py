@@ -34,7 +34,7 @@ VISUAL = re.compile(
     r"behind the scenes|making of|shot breakdown|breakdown|showreels?|reels?|"
     r"compositing|cinematography|practical effects|short film|animated short|"
     r"stop[- ]motion|virtual production|before (?:and|&) after|visuali[sz]ation|"
-    r"miniatures?|camera test|3D render\w*|experimental film)\b|"
+    r"miniatures?|4K nature|wildlife footage|camera test|3D render\w*|experimental film)\b|"
     r"动画|摄影实拍|拍摄实测|镜头拆解|分镜|逐帧|对比演示|特效合成|幕后花絮|延时摄影|可视化|短片", re.I
 )
 BULLETIN = re.compile(
@@ -54,6 +54,8 @@ def keep(row):
     if "/fxpodcasts/" in path or "/thevfxshow/" in path:
         return False
     if POLITICS.search(body) or NON_VISUAL.search(body) or BULLETIN.search(headline):
+        return False
+    if re.search(r"\b(?:why .{1,40} prices? (?:are|is)|price analysis)\b|价格分析|行情解读", title, re.I):
         return False
     if name == "fxguide" and "/quicktakes/" in path and not VISUAL.search(body):
         return False

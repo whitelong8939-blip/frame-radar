@@ -84,6 +84,7 @@ textarea{height:145px}pre:empty{display:none}
 @media(max-width:980px){header{padding:13px 0;flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:space-between}main{grid-template-columns:repeat(2,minmax(0,1fr))}.topics .choice{margin:0}#hero p{max-width:54%}h1{max-width:55%}.search input{width:180px}}
 @media(max-width:680px){body{width:92%}.brand{font-size:21px;gap:4px}.brand svg{width:23px}header{padding:12px 0 9px;gap:6px}.bar{gap:6px}.bar button,.search{padding:7px 10px;font-size:13px}.bar svg{width:15px}.search input{width:clamp(68px,22vw,150px)}nav{gap:7px;font-size:13px;overflow:auto}nav button{line-height:36px}#hero{height:292px;padding:16px;border-radius:13px}#hero img{width:100%;height:75%;object-position:center}#hero:after{background:linear-gradient(0deg,#141618 25%,#141618bf 43%,transparent 81%)}h1{font-size:24px;margin:6px 0;max-width:100%}#hero p{font-size:14px;max-width:100%}.line{margin-top:11px;gap:8px}.pill{padding:9px 15px}.step{right:16px;bottom:17px;gap:6px}.circle{width:39px;height:39px}.step span{font-size:12px;letter-spacing:0;margin-right:0}.step .circle{width:32px;height:32px}.mark{font-size:12px}.heading{display:block;margin:23px 0 13px}h2{font-size:20px}#msg{margin-top:6px;font-size:12px}.topics{gap:7px}.topics button{padding:5px 11px;font-size:13px}main{grid-template-columns:100%;gap:28px;margin-top:17px}}
 @media(max-width:365px){.step span,.bar button svg{display:none}.topics button{padding:5px 8px}}
+#msg a{color:var(--lime);font-weight:600}
 #libraryTabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;border-bottom:1px solid var(--line);margin:0 0 16px;font-size:14px;color:#b2b4b9}
 #libraryTabs button{padding:5px 0 9px;border-bottom:2px solid transparent}
 #libraryTabs .on{border-color:var(--lime)}
@@ -208,6 +209,8 @@ const migrated=fav.map(href=>{
 if(migrated.some((v,i)=>v!==fav[i])){fav.splice(0,fav.length,...new Set(migrated));save('frameFav',fav)}
 const saved=new Set(fav)
 const followed=c=>saved.has(c.u)||saved.has(channels.get(c.n))
+const recentStamp=cards.reduce((last,c)=>c.cover?.added>last?c.cover.added:last,'')
+const recentCards=cards.filter(c=>recentStamp&&c.cover?.added===recentStamp)
 const myTabs=['全部动态','我的收藏','相似推荐','关注频道']
 let tab=myTabs[0],timer
 function inLibrary(c){
@@ -226,6 +229,7 @@ function flip(a,t){const i=a.indexOf(t);if(i<0)a.push(t);else a.splice(i,1)}
 let mode='精选',filter='',styleFilter='',expanded=false,slide=0,limit=30,picks=[]
 const modes=['精选','作品库','创作者与渠道','我的关注','偏好']
 function go(m,next=myTabs[0]){
+ if(location.hash==='#latest'&&next!=='最近收录')history.replaceState(null,'',location.pathname+location.search)
  mode=m;tab=next;notice.hidden=true;filter=styleFilter=q.value='';expanded=m==='偏好'
  reset();window.scrollTo(0,0)
 }
@@ -325,14 +329,17 @@ function card(c){
 function render(){
  const prefs=mode==='偏好',mine=mode==='我的关注'
  rank()
- libraryTabs.hidden=!mine
- libraryTabs.innerHTML=mine?myTabs.map(t=>`<button class="${tab===t?'on':''}" aria-pressed="${tab===t}" onclick="go('我的关注',this.textContent)">${t}</button>`).join(''):''
+ const library=mode==='作品库',recent=library&&tab==='最近收录'
+ const subnav=mine?myTabs:library&&recentCards.length?['全部作品','最近收录']:[]
+ const selected=mine?tab:recent?'最近收录':'全部作品'
+ libraryTabs.hidden=!subnav.length
+ libraryTabs.innerHTML=subnav.map(t=>`<button class="${selected===t?'on':''}" aria-pressed="${selected===t}" onclick="go(mode,this.textContent)">${t}</button>`).join('')
  nav.innerHTML=modes.map(t=>'<button class="'+(mode===t?'on':'')+'" onclick="go(this.textContent)">'+t+'</button>').join('')
  tags.innerHTML=(prefs?'':'<button class="'+(!filter?'on':'')+'" onclick="filter=styleFilter=\'\';reset()">全部</button>')+tagButtons(topics,false)+(prefs?'':'<button class="choice" onclick="expanded=!expanded;render()">风格筛选'+(styleFilter?' · '+styleFilter:'')+(expanded?' −':' ＋')+'</button>')
  styles.hidden=!expanded
  styles.innerHTML=tagButtons(Object.keys(methods),true)
  const search=q.value.trim().toLowerCase().split(/\s+/)
- let a=cards.filter(c=>(!filter||c.tags.includes(filter))&&(!styleFilter||c.styles.includes(styleFilter))&&
+ let a=(recent?recentCards:cards).filter(c=>(!filter||c.tags.includes(filter))&&(!styleFilter||c.styles.includes(styleFilter))&&
   (!mine||inLibrary(c))&&(mode!=='作品库'||!c.profile)&&(mode!=='创作者与渠道'||c.profile)&&search.every(k=>c.text.includes(k)))
  if(mode==='精选'||prefs||(mine&&tab==='相似推荐'))a.sort((a,b)=>b.score-a.score)
  if(mine&&tab==='我的收藏'){
@@ -352,6 +359,11 @@ function render(){
  heading.innerHTML=({'精选':'为你推荐','作品库':'全部作品','创作者与渠道':'创作者与渠道','我的关注':'关注与收藏','偏好':'优先推荐'})[mode]+'<span>'+a.length+'</span>'
  msg.textContent=prefs?'点亮感兴趣的主题和风格，精选会优先展示。再次点击取消。':mode==='我的关注'?'已收藏的作品和关注的频道新作，仅在本浏览器保存。':mode==='创作者与渠道'?'YouTube 原片和频道可直达。标为搜索的入口按名称找片。':mode==='作品库'?'按原作发布日期排序，译名供参考。':'最新作品 '+rows[0][4].replaceAll('-','.')+' · 北京时间 00、08、16 点更新'
  if(mine&&tab==='关注频道')msg.textContent='关注过的创作者和渠道。已接入订阅源的作品会出现在「全部动态」。'
+ if(recent){
+  heading.innerHTML='最近收录<span>'+a.length+'</span>'
+  msg.textContent=recentStamp.slice(0,16).replace('T',' ')+' 收录 · 卡片日期为原作发布日期'
+ }
+ if(top&&recentCards.length)msg.innerHTML=`<a href="#latest">最近收录 ${recentCards.length} 条 ↗</a>　·　北京时间 00、08、16 点更新`
  if(mine&&tab==='相似推荐')msg.textContent='根据已收藏作品的风格、主题和频道，优先推荐近期作品。'
  if(mine&&tab==='我的收藏')msg.textContent='最近收藏的作品排在前面。取消收藏会同步调整推荐。'
  grid.innerHTML=a.slice(0,limit).map(card).join('')||'<p>'+(mode==='我的关注'&&!fav.length?'点击作品的「收藏」或频道的「关注」，就能在这里找到它们。':'没有匹配的内容，试试其他关键词或筛选条件。')+'</p>'
@@ -381,6 +393,11 @@ async function localTranslate(){
 document.onkeydown=e=>{if(e.altKey&&e.code==='KeyT'&&!box.open){e.preventDefault();translateBox(getSelection().toString())}}
 txt.oninput=()=>result.textContent=''
 q.oninput=()=>{reset();window.scrollTo(0,0)}
-render()
+function openPage(){
+ if(location.hash==='#latest'&&recentCards.length)go('作品库','最近收录')
+ else go('精选')
+}
+window.addEventListener('hashchange',openPage)
+openPage()
 </script>
 </html>
