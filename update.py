@@ -115,19 +115,26 @@ def public_videos(name, known):
     doc = fetch(f"https://www.youtube.com/channel/{channel}/videos").decode(errors="replace")
     page = page_json(doc, "ytInitialData")
     tabs = page.get("contents", {}).get("twoColumnBrowseResultsRenderer", {}).get("tabs", [])
-    listed = []
+    owner = page.get("metadata", {}).get("channelMetadataRenderer", {}).get("externalId")
+    if owner and owner != channel:
+        raise ValueError("Unexpected channel ID")
+    listed = {}
     for tab in tabs:
         listing = tab.get("tabRenderer", {}).get("content", {}).get("richGridRenderer", {})
         for item in listing.get("contents", []):
             video = item.get("richItemRenderer", {}).get("content", {})
             lockup = video.get("lockupViewModel", {})
-            vid = (video.get("videoRenderer", {}).get("videoId") or
+            renderer = video.get("videoRenderer", {})
+            vid = (renderer.get("videoId") or
                    (lockup.get("contentId") if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" else ""))
-            if vid and re.fullmatch(r"[\w-]{11}", vid):
-                listed.append(vid)
+            if vid and re.fullmatch(r"[\w-]{11}", vid) and not renderer.get("upcomingEventData"):
+                title = renderer.get("title", {})
+                label = lockup.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {})
+                listed[vid] = (label.get("content") or title.get("simpleText") or
+                               "".join(p.get("text", "") for p in title.get("runs", [])))
     if not listed:
         raise ValueError("No public videos found")
-    for vid in list(dict.fromkeys(listed))[:5]:
+    for vid, heading in list(listed.items())[:8]:
         url = "https://www.youtube.com/watch?v=" + vid
         if url in known:
             continue
@@ -136,14 +143,21 @@ def public_videos(name, known):
         info = page.get("videoDetails", {})
         metadata = page.get("microformat", {}).get("playerMicroformatRenderer", {})
         date = metadata.get("publishDate") or metadata.get("uploadDate")
-        if (not date or info.get("channelId") != channel or info.get("videoId") != vid
-                or not info.get("title") or info.get("isUpcoming") or info.get("isLiveContent")):
+        if info.get("isUpcoming") or info.get("isLiveContent"):
             continue
-        published = datetime.fromisoformat(date)
-        if published.tzinfo:
-            published = published.astimezone(CST)
-        yield [name, text(info["title"]), video_summary(name, info.get("shortDescription")),
-               url, published.date().isoformat(), f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"]
+        if info and (info.get("channelId") != channel or info.get("videoId") != vid):
+            continue
+        # The verified channel listing can supply a public title without an
+        # exact publication date. Never invent a date from "two weeks ago".
+        title = text(info.get("title") or (heading if owner == channel else ""))
+        if not title:
+            continue
+        published = ""
+        if date:
+            stamp = datetime.fromisoformat(date)
+            published = (stamp.astimezone(CST) if stamp.tzinfo else stamp).date().isoformat()
+        yield [name, title, video_summary(name, info.get("shortDescription")),
+               url, published, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"]
 
 
 def items(name, known=frozenset()):
@@ -247,6 +261,7 @@ def translate(rows):
 
 def update(old):
     known = {r[3] for r in old}
+    undated = {r[3]: r for r in old if not r[4]}
     videos = {(r[0], r[1].casefold(), r[4]) for r in old if r[0] in CHANNELS}
     new = []
     with cf.ThreadPoolExecutor(4) as pool:
@@ -260,6 +275,9 @@ def update(old):
             raise RuntimeError("All feeds unavailable. Existing publication preserved.")
         for row in sorted((r for batch in batches for r in batch), key=lambda r: r[4], reverse=True):
             video = (row[0], row[1].casefold(), row[4])
+            if row[3] in undated and row[4] and row[0] == undated[row[3]][0]:
+                undated[row[3]][4] = row[4]
+                videos.add(video)
             if row[0] in CHANNELS and video in videos:
                 continue
             if row[3] not in known and keep(row):
@@ -290,7 +308,8 @@ def update(old):
 def build(rows):
     rows = [r for r in rows if keep(r)]
     if not rows or not all(len(r) in (8, 9) and r[3].startswith("https://")
-                           and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[4]) for r in rows):
+                           and (re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[4]) or
+                                (r[4] == "" and r[0] in macro.CHANNELS)) for r in rows):
         raise ValueError("Invalid or empty collection")
     data = json.dumps(rows, ensure_ascii=False, indent=1)
     template = Path("template.html").read_text()

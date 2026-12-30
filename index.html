@@ -2336,12 +2336,13 @@ function rank(){
   if(c.profile||!saved.has(c.u))continue
   for(const [key] of signals(c))weights.set(key,(weights.get(key)||0)+1)
  }
- const newest=Date.parse(rows[0][4])
+ const newest=Date.parse(rows[0][4])||Date.now()
  for(const c of cards){
   c.match=''
   const manual=c.all.filter(k=>boost.includes(k)).length
   if(c.profile){c.score=-4+manual*16+(saved.has(c.u)?2:0);continue}
-  const days=Math.max(0,(newest-Date.parse(c.date))/86400000)
+  const days=c.date?Math.max(0,(newest-Date.parse(c.date))/86400000):
+   10+Math.max(0,(newest-(Date.parse(c.cover?.added)||newest))/86400000)
   let score=0,strongest=0
   if(!saved.has(c.u)){
    for(const [key,label,weight] of signals(c)){
@@ -2365,8 +2366,8 @@ function card(c){
 // Give the new collection two visible slots without displacing a personal selection.
 function featureMacro(items){
  const channelsUsed=new Set(),result=[...items]
- const candidates=cards.filter(c=>!c.profile&&c.tags.includes(macroTopic)&&!saved.has(c.u))
-  .sort((a,b)=>b.score-a.score)
+ const candidates=cards.filter(c=>!c.profile&&c.tags.includes(macroTopic)&&!saved.has(c.u)&&!picks.includes(c))
+  .sort((a,b)=>Number(!!macroSources[b.n])-Number(!!macroSources[a.n])||b.score-a.score)
  for(const position of [1,7]){
   const pick=candidates.find(c=>!channelsUsed.has(c.n))
   if(!pick)break

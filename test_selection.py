@@ -112,6 +112,14 @@ class Selection(unittest.TestCase):
             self.assertEqual(row[3:5], ["https://www.youtube.com/watch?v=" + vid, "2026-12-12"])
         with patch("update.fetch", side_effect=[unavailable, listing]):
             self.assertEqual(list(update.items(name, {row[3]})), [])
+        page["metadata"] = {"channelMetadataRenderer": {"externalId": update.CHANNELS[name]}}
+        grid["contents"][0]["richItemRenderer"]["content"]["videoRenderer"]["title"] = {
+            "runs": [{"text": "How rivers shape the land"}]}
+        titled = b"var ytInitialData = " + json.dumps(page).encode() + b";"
+        with patch("update.fetch", side_effect=[unavailable, titled, b"<html></html>"]):
+            preview, = update.items(name)
+            self.assertEqual(preview[1], "How rivers shape the land")
+            self.assertEqual(preview[4], "")
         denied = subprocess.CalledProcessError(22, "curl", stderr=b"returned error: 403")
         with patch("update.fetch", side_effect=[denied]):
             self.assertRaises(subprocess.CalledProcessError, list, update.items(name))
